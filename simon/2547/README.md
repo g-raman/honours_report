@@ -13,3 +13,25 @@ Users can preview a kept version, restore it, and undo the restore. A browser ta
 ## Impact
 
 Work deleted by mistake, or overwritten from another browser tab open on the same saved URL, can now be recovered. Previously the server kept only the latest copy of a model, so that work was lost.
+
+## Screenshots
+
+![Save & Load menu in the September 2026 build, without Restore Earlier Version](before.png)
+
+Before: a local build from 29 September 2026. The LOAD section has no way to get an earlier version back.
+
+![Save & Load menu on try.umple.org with Restore Earlier Version](menu.png)
+
+After, live on `try.umple.org`: **Restore Earlier Version** appears under LOAD.
+
+![Restore Earlier Version dialog previewing version 8, which still contains Professor](dialog.png)
+
+The dialog lists the kept versions. Version 8 still contains `Professor`, which the current model on the left has lost.
+
+![The model after restoring version 8, with an Undo restore link](restored.png)
+
+After restoring, `Professor` is back and the top bar offers **Undo restore**.
+
+![Prompt in a stale tab after another tab saved a newer version](conflict.png)
+
+Another tab added a class. When the user returns to this tab, it asks whether to load the latest version or keep its own.
