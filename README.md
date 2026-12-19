@@ -21,3 +21,12 @@ Use one Markdown page per PR at `<contributor>/<PR number>/README.md`. Link the 
 - [#2601 — Generating Java for specialized association roles](raman/2601/README.md)
 - [UmpleOnline #144 — Opening legacy models and shared source links](raman/144/README.md)
 - [UmpleOnline #155 — Selecting association source from a class diagram](raman/155/README.md)
+
+### Aryan Gupta
+
+- [#2550 — Documenting library and URL use statements](aryan/2550/README.md)
+- [#2559 — Removing dead example menus that logged PHP warnings](aryan/2559/README.md)
+- [#2560 — Drawing enumeration boxes on class diagrams](aryan/2560/README.md)
+- [#2562 — Documenting warning W7002 in the user manual](aryan/2562/README.md)
+- [#2582 — Keeping temporary UmpleOnline models out of search engines](aryan/2582/README.md)
+- [#2583 — Hiding editing menus in read-only Graphviz diagrams](aryan/2583/README.md)
