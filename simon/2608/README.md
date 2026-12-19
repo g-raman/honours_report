@@ -12,4 +12,18 @@ Deleting `Card` from a Graphviz class diagram no longer turns `isA CardSet;` int
 
 ## Impact
 
-In the OhHellWhist example, deleting `Card` now leaves `NotDealtCardSet` and `Trick` as subclasses of `CardSet`. Before the fix, both classes silently lost their superclass.
+In the OhHellWhist example, deleting `Card` now leaves `NotDealtCardSet` and `Trick` as subclasses of `CardSet`. Before the fix, both classes silently lost their superclass and gained a stray `et` attribute.
+
+## Screenshots
+
+![Right-click menu on Card with Delete Class](menu.png)
+
+The Graphviz class menu for `Card` in the OhHellWhist example, in a local build from 29 September 2026.
+
+![September build after deleting Card, with isA CardSet; turned into et;](before.png)
+
+Before: lines 15 and 22 became `et;`, and the diagram shows `NotDealtCardSet` and `Trick` detached from `CardSet` with an `et` attribute.
+
+![try.umple.org after deleting Card, with isA CardSet; kept](after.png)
+
+After, live on `try.umple.org`: both `isA CardSet;` lines remain, and the subclasses stay attached to `CardSet`.

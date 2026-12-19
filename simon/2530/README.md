@@ -13,3 +13,13 @@ Five of the old links led to manual pages that did not exist. These messages now
 ## Impact
 
 A user who follows the "More information" link on one of these messages in UmpleOnline, such as warning W7002 for the distributable class in the issue, now reaches a real manual page instead of a missing one. W7002 later received its own manual page in [PR #2562](https://github.com/umple/umple/pull/2562).
+
+## Screenshots
+
+![Live UmpleOnline showing warning 1510 with its More information link outlined](warning.png)
+
+Live capture from `try.umple.org`: warning 1510 for a missing `use` file, with the "More information (1510)" link outlined in red.
+
+![The Page Being Developed manual page that the link opens](after.png)
+
+The page the link now opens. There is no before screenshot: the warning looks the same, and its old link, `E1510UseFileMissing.html`, returns 404.
