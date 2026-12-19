@@ -30,3 +30,11 @@ Use one Markdown page per PR at `<contributor>/<PR number>/README.md`. Link the 
 - [#2562 — Documenting warning W7002 in the user manual](aryan/2562/README.md)
 - [#2582 — Keeping temporary UmpleOnline models out of search engines](aryan/2582/README.md)
 - [#2583 — Hiding editing menus in read-only Graphviz diagrams](aryan/2583/README.md)
+
+### Simon Tougas-Fryzuk
+
+- [#2530 — Replacing broken manual links in compiler messages](simon/2530/README.md)
+- [#2547 — Restoring earlier versions of a model in UmpleOnline](simon/2547/README.md)
+- [#2551 — Keeping compiler requests out of the shared model folder](simon/2551/README.md)
+- [#2608 — Deleting a class without damaging similarly named classes](simon/2608/README.md)
+- [#2610 — Splitting umple_action.js by feature](simon/2610/README.md)
