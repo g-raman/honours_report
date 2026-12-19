@@ -19,3 +19,5 @@ Use one Markdown page per PR at `<contributor>/<PR number>/README.md`. Link the 
 - [#2581 — Showing association classes in diagrams](raman/2581/README.md)
 - [#2596 — Editing and filtering association classes](raman/2596/README.md)
 - [#2601 — Generating Java for specialized association roles](raman/2601/README.md)
+- [UmpleOnline #144 — Opening legacy models and shared source links](raman/144/README.md)
+- [UmpleOnline #155 — Selecting association source from a class diagram](raman/155/README.md)
