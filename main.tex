@@ -1,14 +1,25 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{graphicx}
-\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{345678}
+\definecolor{secondary}{HTML}{505050}
+\usepackage[colorlinks=true,urlcolor=link]{hyperref}
+\usepackage{titlesec}
+\titleformat{\section}{\LARGE\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{12pt}{4pt}
 \newcommand{\pr}[2][umple]{\href{https://github.com/umple/#1/pull/#2}{PR~\##2}}
 \newcommand{\issue}[2][umple]{\href{https://github.com/umple/#1/issues/#2}{Issue~\##2}}
-\newcommand{\task}[2]{\par\medskip\noindent\textbf{#1}\hfill{\small #2}\par\nobreak}
-\newcommand{\challenge}{\par\textbf{Challenge.} }
-\newcommand{\solution}{\par\textbf{Solution.} }
-\newcommand{\result}{\par\textbf{Result.} }
+\newcommand{\task}[2]{%
+  \par\addvspace{10pt}\noindent
+  {\sffamily\bfseries\fontsize{13}{16}\selectfont #1}\hfill
+  {\sffamily\footnotesize #2}\par\nobreak\smallskip}
+\newcommand{\challenge}{\par\textit{Challenge.}\enspace}
+\newcommand{\solution}{\par\textit{Solution.}\enspace}
+\newcommand{\result}{\par\textit{Result.}\enspace}
+\newcommand{\figuretext}{\small\sffamily\color{secondary}}
 \setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
 \setlength{\parskip}{4pt}
 \newcommand{\continued}[1]{\clearpage\noindent\textit{#1 (continued)}\par}
 \newcommand{\screenshot}[3][]{%
@@ -16,11 +27,12 @@
   \begin{minipage}{\linewidth}
     \centering
     \includegraphics[width=\linewidth,keepaspectratio,#1]{#2}\par
-    \small #3
+    \figuretext #3
   \end{minipage}\par}
 \begin{document}
-{\Large\bfseries CSI4900 - Umple and UmpleOnline Project Report\par}
-\textbf{Raman Gupta, Aryan Gupta, and Simon Tougas-Fryzuk}
+{\small\sffamily\color{secondary} CSI4900\par}
+{\huge\bfseries Umple and UmpleOnline Project Report\par}
+{\sffamily Raman Gupta, Aryan Gupta, and Simon Tougas-Fryzuk\par}
 \input{chapters/introduction}
 \section*{Raman Gupta}
 \input{chapters/raman}
