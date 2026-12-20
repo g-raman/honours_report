@@ -6,9 +6,14 @@
 \result I can preview a version, restore it, and undo the restore. When I return to an older tab, the editor offers to load the newer changes. I added PHP and browser tests for these cases.
 
 \begin{center}
-\includegraphics[width=.81\linewidth]{simon/2547/dialog.png}\\
+\includegraphics[width=\linewidth]{simon/2547/dialog.png}\\
 \small The preview shows that version 8 still contains \texttt{Professor}, which is missing from the current model.
 \end{center}
+
+\screenshot[trim=838 971 845 65,clip,height=1.6cm]{simon/2547/restored.png}
+{After the restore, the editor offers to undo it.}
+
+\continued{Simon Tougas-Fryzuk}
 
 \task{Delete a class by its exact name}{\pr{2608}\quad \issue{2605}}
 \challenge In OhHellWhist, deleting \texttt{Card} turned \verb|isA CardSet;| into \verb|et;|. Both \texttt{Trick} and \texttt{NotDealtCardSet} lost their superclass and gained an attribute named \texttt{et}.
@@ -17,7 +22,9 @@
 
 \result My browser test deletes \texttt{Card} through the class menu. Both subclasses still inherit from \texttt{CardSet}, and the editor leaves references to \texttt{PlayingCard} and \texttt{topCard} intact.
 
-\continued{Simon Tougas-Fryzuk}
+\screenshot[trim=0 330 845 126,clip,height=6.6cm]{simon/2608/after.png}
+{\texttt{Trick} and \texttt{NotDealtCardSet} still inherit from \texttt{CardSet} after deleting \texttt{Card}.}
+
 \task{Keep compiler requests in separate directories}{\pr{2551}\quad \issue{2549}}
 \challenge When a client sent \texttt{filename=model.ump}, the compiler ran in a folder shared by all users. The client could get a permission error or receive classes the compiler had generated for someone else.
 
@@ -25,10 +32,18 @@
 
 \result The server rejects a bare filename with HTTP 400. Clients that omit the filename get a fresh temporary directory. I added a browser test for these requests.
 
+\screenshot{simon/2551/after.png}
+{The compiler rejects a bare filename and explains how to correct the request.}
+
+\continued{Simon Tougas-Fryzuk}
+
 \task{Repair manual links in compiler messages}{\pr{2530}\quad \issue{2218}}
 I checked the \emph{More information} links in six compiler messages. Five led to missing pages. I updated the links in \texttt{en.error} to point to the manual's \emph{Page Being Developed} entry.
 
 \result The page explained that the documentation was still in progress. Aryan later replaced the temporary link for W7002 with a manual page showing what triggers the warning and how to fix it.
+
+\screenshot[trim=0 0 1140 1022,clip]{simon/2530/warning.png}
+{The \emph{More information} link for message 1510 opens the manual.}
 
 \task{Split the editor script by feature}{\pr{2610}\quad \issue{2356}}
 \challenge The 7,817 lines in \texttt{umple\_action.js} included unrelated tasks such as loading models, editing diagrams, and generating code. I wanted to separate those features while keeping each line's revision history.
@@ -36,3 +51,6 @@ I checked the \emph{More information} links in six compiler messages. Five led t
 \solution I created a branch for each feature, moved its code into a separate file, then merged the branches. I updated the four script lists and added a test to check that they agree and load the core files first.
 
 \result The editor now loads 22 feature files. The largest has 945 lines. I can still use \texttt{git blame} to find the change that introduced a particular line.
+
+\screenshot[trim=330 25 1210 280,clip,height=5.8cm]{simon/2610/after.png}
+{The seven outlined folders group editor scripts by feature.}

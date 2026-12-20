@@ -6,8 +6,8 @@
 \result The diagram and the exported SVG now show a single relationship. Each end keeps its role name and multiplicity. I tested named roles, links from a class to itself, and associations with more than two participants.
 
 \begin{center}
-\includegraphics[width=.45\linewidth,height=3.5cm,keepaspectratio]{raman/2581/before.png}\hfill
-\includegraphics[width=.45\linewidth,height=3.5cm,keepaspectratio]{raman/2581/after.png}\\
+\includegraphics[width=.45\linewidth,height=2.95cm,keepaspectratio]{raman/2581/before.png}\hspace{.15\linewidth}
+\includegraphics[width=.45\linewidth,height=2.95cm,keepaspectratio]{raman/2581/after.png}\\
 \small The junction on the right connects \texttt{Performance} and \texttt{TicketHolder}.
 \end{center}
 
@@ -16,12 +16,29 @@ Once I added the junction, I needed a way to select the class it represented. I 
 
 \result I can now click the junction to connect \texttt{Enrollment} to \texttt{Extra}. When I filter out all the participants, the junction and dashed line disappear. The direct link between the two classes stays visible.
 
+\screenshot[trim=0 286 330 0,clip,height=2.95cm]{raman/2596/filtered.png}
+{The filtered diagram keeps the link between \texttt{Enrollment} and \texttt{Extra}.}
+
+\continued{Raman Gupta}
+
 \task{Select source code from a diagram}{\pr[umpleonline]{155}\quad \issue{2257}}
 Clicking a line in UmpleOnline could select an entire class. Since either class can contain the declaration, I changed the editor to search both for the association or inheritance statement. The search skips comments and quoted strings.
 
 \result Clicking a link defined by \verb|1--*Y;| selects just that statement, even when an attribute follows it on the same line.
 
+\screenshot[trim=0 90 0 0,clip]{raman/155/regression.png}
+{The test checks that clicking the edge selects the declaration inside \texttt{X}.}
+
+\task{Open older models and shared links}{\pr[umpleonline]{144}\quad \issue[umpleonline]{5}}
+Older projects can span several tabs. I wrote an importer that opens \texttt{model.ump} along with its companion tabs and saved layout. When someone follows a link to a model, example, inline text, or public source file, the editor opens that link even if the browser has a previous session.
+
+\result A reviewer opened an older project, edited it, reopened it, and generated Java. The original URL stays in the address bar until the user shares the edited model and gets a new link.
+
+\screenshot[trim=0 150 0 0,clip]{raman/144/regression.png}
+{The browser test opens a saved model and switches to its companion tab.}
+
 \continued{Raman Gupta}
+
 \task{Generate Java for a specialized association}{\pr{2601}\quad \issue{2212}}
 \challenge A \texttt{Vehicle} can have many wheels. A \texttt{Unicycle} allows at most one, yet it inherits the same collection. I traced the Java compilation error to two calls the generator made using singular names, \texttt{getWheel()} and \texttt{clear\_wheel()}. The collection methods were \texttt{getWheels()} and \texttt{clear\_wheels()}.
 
@@ -29,7 +46,5 @@ Clicking a line in UmpleOnline could select an entire class. Since either class 
 
 \result The generated Java compiles. Replacing a wheel detaches the old one, and clearing the role makes the getter return \texttt{null}. I added three runtime tests covering default and explicit role names, reassignment, and deletion. A timeout catches deletion loops.
 
-\task{Open older models and shared links}{\pr[umpleonline]{144}\quad \issue[umpleonline]{5}}
-Older projects can span several tabs. I wrote an importer that opens \texttt{model.ump} along with its companion tabs and saved layout. When someone follows a link to a model, example, inline text, or public source file, the editor opens that link even if the browser has a previous session.
-
-\result A reviewer opened an older project, edited it, reopened it, and generated Java. The original URL stays in the address bar until the user shares the edited model and gets a new link.
+\screenshot[trim=0 146 0 0,clip]{raman/2601/setter.png}
+{The updated setter detaches the previous wheel before assigning its replacement.}

@@ -10,11 +10,18 @@
 \small The diagram on the right includes both the model-level and nested enumerations.
 \end{center}
 
-\continued{Aryan Gupta}
 \task{Limit editing in read-only diagrams}{\pr{2583}\quad \issue{2216}}
 I could still open editing menus and drag classes in a read-only Graphviz diagram. I added a check for the read-only setting in the menu and drag handlers. I also disabled edits through state tables.
 
 \result Readers can still focus on a class or hide it. The six editing actions appear only in editable diagrams. I added two browser tests to check both modes.
+
+\begin{center}
+\includegraphics[trim=630 230 0 60,clip,width=.49\linewidth]{aryan/2583/editable-menu.png}\hfill
+\includegraphics[trim=630 230 0 60,clip,width=.49\linewidth]{aryan/2583/readonly-menu.png}\\
+\small The editable menu (left) and the two viewing actions in read-only mode (right).
+\end{center}
+
+\continued{Aryan Gupta}
 
 \task{Keep temporary models out of search results}{\pr{2582}\quad \issue{1650}}
 \challenge I needed to identify links to temporary models. Checking the directory alone would have flagged the home page too, since visiting it can create a temporary directory.
@@ -23,17 +30,31 @@ I could still open editing menus and drag classes in a read-only Graphviz diagra
 
 \result Pages for temporary models now include \texttt{noindex}. Search engines can still index the home page, examples, and saved bookmarks.
 
+\screenshot[height=5.6cm]{aryan/2582/noindex.png}
+{Only the temporary model page includes the \texttt{noindex} directive.}
+
 \task{Explain compiler warning W7002}{\pr{2562}\quad \issue{2218}}
 In my example, a \texttt{Supplier} can run in another virtual machine. It needs to access a \texttt{Product} remotely, but the product class does not support remote access. I explained why this triggers W7002 and linked the warning to a manual page with two runnable examples.
 
 \result The first example triggers the warning in UmpleOnline. In the second, marking \texttt{Product} as \texttt{distributable} clears it.
+
+\screenshot[height=6.7cm]{aryan/2562/manual-page.png}
+{The second example makes \texttt{Product} distributable to resolve W7002.}
+
+\continued{Aryan Gupta}
 
 \task{Document library and URL imports}{\pr{2550}\quad \issue{2540}}
 I updated the Use Statements page to list all three built-in pattern libraries. I also showed how to load a remote file from a raw HTTPS URL ending in \texttt{.ump}.
 
 \result Readers can copy \verb|use lib:PlayerRole.ump;| from the manual to load the pattern directly from the compiler.
 
+\screenshot{aryan/2550/use-statements.png}
+{The manual lists the built-in libraries and shows how to load a remote file.}
+
 \task{Remove obsolete example menus}{\pr{2559}\quad \issue{2531}}
 I traced three warnings on every page load to a block of HTML comments in \texttt{umple.php}. PHP still ran the code inside the comments and tried to read three missing menu files.
 
 \result I removed the obsolete block. The warnings stopped, and the active Examples menu still displayed the same choices.
+
+\screenshot[height=7cm]{aryan/2559/dead-menus.png}
+{The removed PHP calls tried to read three missing menu files.}
