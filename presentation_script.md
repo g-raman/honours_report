@@ -2,7 +2,7 @@
 
 **Presenters:** Raman Gupta, Aryan Gupta, Simon Tougas-Fryzuk
 **Deck:** `presentation.html` (open it in a browser; press F for fullscreen, N for speaker notes)
-**Time limit:** 13 minutes for the presentation, then 2 minutes for questions. This script plans **12:30**, which leaves a 30-second buffer before the 13:00 mark.
+**Time limit:** 13 minutes for the presentation, then 2 minutes for questions. This script plans **12:50**, which leaves a 10-second buffer before the 13:00 mark.
 
 > **About the demo steps.** Every step marked **[Placeholder]** is a suggested way to demo that pull request, based on its write-up in this repo. Adjust them to match how you actually plan to show each change. The timings stay the same.
 >
@@ -17,11 +17,12 @@
 | 3 | Live demos: Raman (#2581, #2596, UmpleOnline #155) | Slide 3: Raman, Live demo | 0:45–4:45 | 4:00 | 4:45 |
 | 4 | Live demo: Simon (#2547) | Slide 4: Simon, Live demo | 4:45–7:45 | 3:00 | 7:45 |
 | 5 | Live demos: Aryan (#2582, #2583, #2560) | Slide 5: Aryan, Live demo | 7:45–11:45 | 4:00 | 11:45 |
-| 6 | Our pull requests (work log, live) | Slide 6: Our pull requests | 11:45–12:20 | 0:35 | 12:20 |
-| 7 | Closing | Slide 7: Questions? | 12:20–12:30 | 0:10 | 12:30 |
-| 8 | Questions | Slide 7: Questions? | 12:30–14:30 | 2:00 | 14:30 |
+| 6 | Our pull requests (work log, live) | Slide 6: Our pull requests | 11:45–12:10 | 0:25 | 12:10 |
+| 7 | Next steps | Slide 7: What we would do next | 12:10–12:40 | 0:30 | 12:40 |
+| 8 | Closing | Slide 8: Questions? | 12:40–12:50 | 0:10 | 12:50 |
+| 9 | Questions | Slide 8: Questions? | 12:50–14:50 | 2:00 | 14:50 |
 
-If a demo runs long, take the time from the work log and the buffer. Aim to be on the Questions? slide by 13:00 at the latest.
+If a demo runs long, take the time from the work log, then shorten next steps to the new UmpleOnline theme. Aim to be on the Questions? slide by 13:00 at the latest.
 
 ---
 
@@ -115,7 +116,7 @@ If a demo runs long, take the time from the work log and the buffer. Aim to be o
 
 ---
 
-## 6. Our pull requests: 11:45–12:20 (0:35)
+## 6. Our pull requests: 11:45–12:10 (0:25)
 
 **Slide 6:** Work log, Our pull requests.
 
@@ -126,16 +127,27 @@ If a demo runs long, take the time from the work log and the buffer. Aim to be o
 
 ---
 
-## 7. Closing: 12:20–12:30 (0:10)
+## 7. Next steps: 12:10–12:40 (0:30)
 
-**Slide 7:** Questions?
+**Slide 7:** What we would do next, four themes ending on the new UmpleOnline.
+
+**Speaker (suggested: Simon):**
+> "Here's where we'd take Umple next. First, editing directly on the diagram, with the text always kept in sync. Second, making sure generated code behaves correctly in the edge cases, not just that it compiles. Third, bringing Umple into the tools people already use: editors, AI assistants, and requirements as a full feature. And above all, the new UmpleOnline. It's the modern rewrite, and it needs to reach full parity with the classic site so it can replace it, including features like version history and running generated code."
+
+*Background, if asked:* the new UmpleOnline's roadmap still has epics for the text editor, diagram generation, code generation and execution, and diagram editing. Porting version history is UmpleOnline #145, building on Simon's #2547, and running generated Java is #143. Click-to-add diagram editing is UmpleOnline #136 to #139, and the remaining selection glitch is #2257. The generated-code theme comes from #2212, where Raman's #2601 fixed one case. The tools theme covers the Language Server Protocol (#1985), AI skills and the Model Context Protocol (#2302, #2275), AI autocomplete (UmpleOnline #153) and taking requirements out of beta (#1865).
+
+---
+
+## 8. Closing: 12:40–12:50 (0:10)
+
+**Slide 8:** Questions?
 
 **Speaker (suggested: Aryan):**
 > "Thanks for listening. We're happy to take questions."
 
 ---
 
-## 8. Questions: 12:30–14:30 (2:00)
+## 9. Questions: 12:50–14:50 (2:00)
 
 Leave the Questions? slide up.
 
@@ -148,4 +160,4 @@ Leave the Questions? slide up.
 - [ ] Keep the repo screenshots ready as fallbacks.
 - [ ] Pre-filter the work log to the three of us.
 - [ ] Open `presentation.html` from the repo folder; the font and logo are embedded, so it works offline.
-- [ ] Do one timed run-through and aim to reach Questions? by 12:30.
+- [ ] Do one timed run-through and aim to reach Questions? by 12:50.
