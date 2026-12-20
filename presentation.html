@@ -66,8 +66,8 @@ h1.close-h { top:380px; font-size:170px }
 
 aside { display:none }
 
-footer { position:fixed; left:0; right:0; bottom:10px; padding:0 2.2%; display:flex; justify-content:space-between; align-items:center; z-index:3; color:var(--slate); font:400 15px var(--sans); transition:opacity .3s }
-.tools,nav { display:flex; align-items:center; gap:18px }
+footer { position:fixed; left:0; right:0; bottom:10px; padding:0 2.2%; display:flex; justify-content:flex-end; align-items:center; z-index:3; color:var(--slate); font:400 15px var(--sans); transition:opacity .3s }
+nav { display:flex; align-items:center; gap:18px }
 button { background:none; border:0; cursor:pointer; color:var(--slate); font:400 15px var(--sans); padding:4px 0 }
 button:hover { color:var(--ink) }
 button:focus-visible { outline:2px solid var(--maroon); outline-offset:2px }
@@ -146,7 +146,6 @@ body.idle { cursor:none }
 </section>
 </div></main>
 <footer>
-  <div class="tools"><button id="notes" title="Speaker notes (N)">Notes</button><button id="full" title="Fullscreen (F)">Fullscreen</button></div>
   <nav aria-label="Slides"><span id="count" aria-live="polite"></span><button id="prev" aria-label="Previous slide">&#8592;</button><button id="next" aria-label="Next slide">&#8594;</button></nav>
 </footer>
 <script>
@@ -188,16 +187,18 @@ function show(target) {
 }
 el('prev').onclick = () => show(index-1);
 el('next').onclick = () => show(index+1);
-el('notes').onclick = () => {
+function openNotes() {
   notesWindow = window.open('', 'umpleNotes', 'popup,width=560,height=540');
   if (!notesWindow) return alert('Allow pop-ups to open speaker notes.');
   notesWindow.onkeydown = navigate;
   updateNotes();
   notesWindow.focus();
-};
-el('full').hidden = !document.fullscreenEnabled;
-el('full').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
-document.onfullscreenchange = () => { el('full').textContent = document.fullscreenElement ? 'Exit fullscreen' : 'Fullscreen'; fit(); };
+}
+function toggleFullscreen() {
+  if (!document.fullscreenEnabled) return;
+  document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+}
+document.onfullscreenchange = fit;
 
 let idleTimer;
 function wake() {
@@ -216,8 +217,8 @@ function navigate(event) {
     case 'ArrowLeft': case 'PageUp': show(index-1); break;
     case 'Home': show(0); break;
     case 'End': show(slides.length-1); break;
-    case 'n': el('notes').click(); break;
-    case 'f': el('full').click(); break;
+    case 'n': openNotes(); break;
+    case 'f': toggleFullscreen(); break;
     default: return;
   }
   event.preventDefault();
