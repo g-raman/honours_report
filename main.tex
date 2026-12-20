@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+\usepackage[hmargin=.9in,vmargin=.85in]{geometry}
 \usepackage{graphicx}
 \usepackage{xcolor}
 \definecolor{link}{HTML}{345678}
@@ -14,16 +14,19 @@
   \par\addvspace{10pt}\noindent
   {\sffamily\bfseries\fontsize{13}{16}\selectfont #1}\hfill
   {\sffamily\footnotesize #2}\par\nobreak\smallskip}
-\newcommand{\challenge}{\par\textit{Challenge.}\enspace}
-\newcommand{\solution}{\par\textit{Solution.}\enspace}
-\newcommand{\result}{\par\textit{Result.}\enspace}
+\newcommand{\subhead}[1]{%
+  \par\addvspace{3pt}{\small\sffamily\bfseries\color{secondary}#1\par}%
+  \nobreak\vspace{-1pt}\noindent\ignorespaces}
+\newcommand{\challenge}{\subhead{Challenge}}
+\newcommand{\solution}{\subhead{Solution}}
+\newcommand{\result}{\subhead{Result}}
+\newcommand{\impact}{\subhead{Impact}}
 \newcommand{\figuretext}{\small\sffamily\color{secondary}}
 \setlength{\parindent}{0pt}
 \setlength{\emergencystretch}{2em}
-\setlength{\parskip}{4pt}
-\newcommand{\continued}[1]{\clearpage\noindent\textit{#1 (continued)}\par}
+\setlength{\parskip}{2pt}
 \newcommand{\screenshot}[3][]{%
-  \par\medskip
+  \par\smallskip
   \begin{minipage}{\linewidth}
     \centering
     \includegraphics[width=\linewidth,keepaspectratio,#1]{#2}\par
@@ -42,5 +45,6 @@
 \clearpage
 \section*{Simon Tougas-Fryzuk}
 \input{chapters/simon}
+\clearpage
 \input{chapters/conclusion}
 \end{document}

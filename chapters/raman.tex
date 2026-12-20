@@ -1,30 +1,44 @@
 \task{Show association classes in diagrams}{\pr{2581}\quad \issue{2026}}
-\challenge When I opened the ticketing example, I saw two separate links from \texttt{Ticket}. It was hard to tell that the ticket itself describes the relationship between a holder and a performance.
+\challenge
+The ticketing diagram showed two separate links from \texttt{Ticket}, obscuring the relationship between the holder and the performance.
 
-\solution I changed the parser to identify the classes taking part in the association. In the Graphviz generator, I joined those classes at a junction and drew a dashed line from it to \texttt{Ticket}.
+\solution
+I changed the parser to identify the classes taking part in the association. In the Graphviz generator, I joined those classes at a junction and drew a dashed line from it to \texttt{Ticket}.
 
-\result The diagram and the exported SVG now show a single relationship. Each end keeps its role name and multiplicity. I tested named roles, links from a class to itself, and associations with more than two participants.
+\result
+The diagram and SVG export preserve each role name and multiplicity. I tested named roles, self-associations, and associations with more than two participants.
 
-\begin{center}
-\includegraphics[width=.45\linewidth,height=2.95cm,keepaspectratio]{raman/2581/before.png}\hspace{.15\linewidth}
-\includegraphics[width=.45\linewidth,height=2.95cm,keepaspectratio]{raman/2581/after.png}\\
+\impact
+Readers can see that \texttt{Ticket} describes the link between a person and a performance.
+
+\par\smallskip{\centering
+\includegraphics[width=.45\linewidth,height=2.7cm,keepaspectratio]{raman/2581/before.png}\hspace{.15\linewidth}
+\includegraphics[width=.45\linewidth,height=2.7cm,keepaspectratio]{raman/2581/after.png}\\
 \figuretext The junction on the right connects \texttt{Performance} and \texttt{TicketHolder}.
-\end{center}
+\par}
 
 \task{Edit and filter association classes}{\pr{2596}\quad \issue{2588}}
-Once I added the junction, I needed a way to select the class it represented. I changed the editor so that clicking the junction while adding a connection selects the association class.
+I changed the editor so that clicking a junction selects its association class when adding a connection.
 
-\result I can now click the junction to connect \texttt{Enrollment} to \texttt{Extra}. When I filter out all the participants, the junction and dashed line disappear. The direct link between the two classes stays visible.
+\result
+Clicking the junction lets me connect \texttt{Enrollment} to \texttt{Extra}.
 
-\screenshot[trim=0 286 330 0,clip,height=2.95cm]{raman/2596/filtered.png}
+\impact
+Filtering out all participants hides the junction and dashed line while keeping the direct link between the two classes visible.
+
+\screenshot[trim=0 286 330 0,clip,height=2.7cm]{raman/2596/filtered.png}
 {The filtered diagram keeps the link between \texttt{Enrollment} and \texttt{Extra}.}
 
-\continued{Raman Gupta}
+\clearpage
 
 \task{Select source code from a diagram}{\pr[umpleonline]{155}\quad \issue{2257}}
 Clicking a line in UmpleOnline could select an entire class. Since either class can contain the declaration, I changed the editor to search both for the association or inheritance statement. The search skips comments and quoted strings.
 
-\result Clicking a link defined by \verb|1--*Y;| selects just that statement, even when an attribute follows it on the same line.
+\result
+Clicking the line for \verb|1--*Y;| selects exactly that statement.
+
+\impact
+I can edit the relationship directly without selecting the next attribute, even when both declarations share a line.
 
 \screenshot[trim=0 90 0 0,clip]{raman/155/regression.png}
 {The test checks that clicking the edge selects the declaration inside \texttt{X}.}
@@ -32,19 +46,29 @@ Clicking a line in UmpleOnline could select an entire class. Since either class 
 \task{Open older models and shared links}{\pr[umpleonline]{144}\quad \issue[umpleonline]{5}}
 Older projects can span several tabs. I wrote an importer that opens \texttt{model.ump} along with its companion tabs and saved layout. When someone follows a link to a model, example, inline text, or public source file, the editor opens that link even if the browser has a previous session.
 
-\result A reviewer opened an older project, edited it, reopened it, and generated Java. The original URL stays in the address bar until the user shares the edited model and gets a new link.
+\result
+A reviewer opened an older project, edited it, reopened it, and generated Java. The original URL stays in the address bar until the user shares the edited model.
+
+\impact
+Users can reopen a project with its tabs and layout intact without copying files into a new session.
 
 \screenshot[trim=0 150 0 0,clip]{raman/144/regression.png}
 {The browser test opens a saved model and switches to its companion tab.}
 
-\continued{Raman Gupta}
+\clearpage
 
 \task{Generate Java for a specialized association}{\pr{2601}\quad \issue{2212}}
-\challenge A \texttt{Vehicle} can have many wheels. A \texttt{Unicycle} allows at most one, yet it inherits the same collection. I traced the Java compilation error to two calls the generator made using singular names, \texttt{getWheel()} and \texttt{clear\_wheel()}. The collection methods were \texttt{getWheels()} and \texttt{clear\_wheels()}.
+\challenge
+A \texttt{Vehicle} can have many wheels. A \texttt{Unicycle} allows at most one, yet it inherits the same collection. I traced the Java compilation error to two calls the generator made using singular names, \texttt{getWheel()} and \texttt{clear\_wheel()}. The collection methods were \texttt{getWheels()} and \texttt{clear\_wheels()}.
 
-\solution I changed the generator to look up the inherited method names. I reused the existing setters to update both ends of the association and cleared the collection on deletion.
+\solution
+I changed the generator to look up the inherited method names. I reused the existing setters to update both ends of the association and cleared the collection on deletion.
 
-\result The generated Java compiles. Replacing a wheel detaches the old one, and clearing the role makes the getter return \texttt{null}. I added three runtime tests covering default and explicit role names, reassignment, and deletion. A timeout catches deletion loops.
+\result
+The Java compiles. I added three runtime tests for default and explicit role names, reassignment, and deletion. A timeout catches deletion loops.
+
+\impact
+Replacing a wheel detaches the old one from the unicycle. Clearing the role leaves the unicycle without a wheel, and the getter returns \texttt{null}.
 
 \screenshot[trim=0 146 0 0,clip]{raman/2601/setter.png}
 {The updated setter detaches the previous wheel before assigning its replacement.}

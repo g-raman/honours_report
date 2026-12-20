@@ -1,4 +1,12 @@
 \section*{Project Conclusion}
-We learned to follow an edit through to its effects on the rest of the model. In our browser test, we deleted \texttt{Card} and checked that \texttt{Trick} still inherited from \texttt{CardSet}. For the unicycle example, we ran the generated Java and checked the old wheel after replacing it. It had to stop pointing to the unicycle.
+\subhead{What we learned}
+We learned to test what an edit should leave alone. In the card game example, a test that only checked whether \texttt{Card} disappeared would have passed even when the editor broke two other classes. Our browser test also checks that \texttt{Trick} and \texttt{NotDealtCardSet} still inherit from \texttt{CardSet}.
 
-For version recovery, we had to test the editor and server together. Once we had restored an earlier version, we checked that we could undo the restore and get our latest work back.
+Working on the Java generator taught us to check both ends of an association. Once the unicycle example compiled, we still had to run it to find out what happened when we replaced a wheel. The unicycle could point to the new wheel while the old wheel still pointed back to it. We added runtime tests to catch that case.
+
+We also learned how much a small example can explain. For warning W7002, we could show the cause and the fix with two versions of the same model. Changing one line in \texttt{Product} lets readers see exactly why the warning disappears.
+
+\subhead{What's next}
+We would start by extending the unicycle tests to other cases where a subclass limits the number of objects in an inherited association. For example, if a subclass requires exactly one wheel, what should happen when someone tries to remove its only wheel? We would check that the generated methods enforce the limit and keep both ends of the association consistent.
+
+We would also revisit the compiler messages that still link to temporary documentation. For each one, we would follow the W7002 example and write a small model that triggers the message alongside a corrected version that users can run in UmpleOnline.

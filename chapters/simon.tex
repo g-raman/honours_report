@@ -1,56 +1,84 @@
 \task{Restore earlier versions of a model}{\pr{2547}\quad \issue{1923}}
-\challenge If I deleted a class by mistake and saved, I lost the only copy on the server. With the same model open in two tabs, I could also overwrite a recent edit by saving from the older tab.
+\challenge
+If I deleted a class by mistake and saved, I lost the only copy on the server. With the same model open in two tabs, I could also overwrite a recent edit by saving from the older tab.
 
-\solution I added version tracking in \texttt{version\_history.php} and put \emph{Restore Earlier Version} in the Save \& Load menu. Each save, tab rename, or tab deletion gets a version number. The server keeps a backup once at least five changes and two minutes have passed since the previous backup. It keeps up to 500 backups per model.
+\solution
+I added version tracking in \texttt{version\_history.php} and put \emph{Restore Earlier Version} in the Save \& Load menu. Each save, tab rename, or tab deletion gets a version number. The server keeps a backup once at least five changes and two minutes have passed since the previous backup. It keeps up to 500 backups per model.
 
-\result I can preview a version, restore it, and undo the restore. When I return to an older tab, the editor offers to load the newer changes. I added PHP and browser tests for these cases.
+\result
+Users can preview a version, restore it, and undo the restore. An older tab offers to load newer changes. I added PHP and browser tests for these cases.
 
-\begin{center}
+\impact
+Users can recover a deleted class or work overwritten from another browser tab by restoring a backup.
+
+\par\smallskip{\centering
 \includegraphics[width=\linewidth]{simon/2547/dialog.png}\\
 \figuretext The preview shows that version 8 still contains \texttt{Professor}, which is missing from the current model.
-\end{center}
+\par}
 
 \screenshot[trim=838 971 845 65,clip,height=1.6cm]{simon/2547/restored.png}
 {After the restore, the editor offers to undo it.}
 
-\continued{Simon Tougas-Fryzuk}
+\clearpage
 
 \task{Delete a class by its exact name}{\pr{2608}\quad \issue{2605}}
-\challenge In OhHellWhist, deleting \texttt{Card} turned \verb|isA CardSet;| into \verb|et;|. Both \texttt{Trick} and \texttt{NotDealtCardSet} lost their superclass and gained an attribute named \texttt{et}.
+\challenge
+In OhHellWhist, deleting \texttt{Card} turned \verb|isA CardSet;| into \verb|et;|. Both \texttt{Trick} and \texttt{NotDealtCardSet} lost their superclass and gained an attribute named \texttt{et}.
 
-\solution I changed the editor to match the whole inheritance statement and check where a class name begins in an association. I also fixed a bug that removed one extra character after each match.
+\solution
+I changed the editor to match the whole inheritance statement and check where a class name begins in an association. I also fixed a bug that removed one extra character after each match.
 
-\result My browser test deletes \texttt{Card} through the class menu. Both subclasses still inherit from \texttt{CardSet}, and the editor leaves references to \texttt{PlayingCard} and \texttt{topCard} intact.
+\result
+My browser test deletes \texttt{Card} through the class menu and checks that references to \texttt{PlayingCard} and \texttt{topCard} stay intact.
 
-\screenshot[trim=0 330 845 126,clip,height=6.6cm]{simon/2608/after.png}
+\impact
+In OhHellWhist, \texttt{Trick} and \texttt{NotDealtCardSet} keep their superclass and no longer gain a stray attribute.
+
+\screenshot[trim=0 330 845 126,clip,height=5.5cm]{simon/2608/after.png}
 {\texttt{Trick} and \texttt{NotDealtCardSet} still inherit from \texttt{CardSet} after deleting \texttt{Card}.}
 
 \task{Keep compiler requests in separate directories}{\pr{2551}\quad \issue{2549}}
-\challenge When a client sent \texttt{filename=model.ump}, the compiler ran in a folder shared by all users. The client could get a permission error or receive classes the compiler had generated for someone else.
+\challenge
+When a client sent \texttt{filename=model.ump}, the compiler ran in a folder shared by all users. The client could get a permission error or receive classes the compiler had generated for someone else.
 
-\solution I changed \texttt{compiler\_config.php} to accept a filename only if it includes a model directory. I kept file loads and tab-save locks in that same directory.
+\solution
+I changed \texttt{compiler\_config.php} to accept a filename only if it includes a model directory. I kept file loads and tab-save locks in that same directory.
 
-\result The server rejects a bare filename with HTTP 400. Clients that omit the filename get a fresh temporary directory. I added a browser test for these requests.
+\result
+The server returns HTTP 400 for a bare filename. Omitting the filename creates a fresh temporary directory. I added a browser test for both cases.
+
+\impact
+API clients can compile in separate directories without picking up another user’s generated classes.
 
 \screenshot{simon/2551/after.png}
 {The compiler rejects a bare filename and explains how to correct the request.}
 
-\continued{Simon Tougas-Fryzuk}
+\clearpage
 
 \task{Repair manual links in compiler messages}{\pr{2530}\quad \issue{2218}}
 I checked the \emph{More information} links in six compiler messages. Five led to missing pages. I updated the links in \texttt{en.error} to point to the manual's \emph{Page Being Developed} entry.
 
-\result The page explained that the documentation was still in progress. Aryan later replaced the temporary link for W7002 with a manual page showing what triggers the warning and how to fix it.
+\result
+All six links now open a page explaining that documentation is in progress.
+
+\impact
+Users avoid a dead link. For W7002, Aryan later added a dedicated page with examples that reproduce and resolve the warning.
 
 \screenshot[trim=0 0 1140 1022,clip]{simon/2530/warning.png}
 {The \emph{More information} link for message 1510 opens the manual.}
 
 \task{Split the editor script by feature}{\pr{2610}\quad \issue{2356}}
-\challenge The 7,817 lines in \texttt{umple\_action.js} included unrelated tasks such as loading models, editing diagrams, and generating code. I wanted to separate those features while keeping each line's revision history.
+\challenge
+The 7,817 lines in \texttt{umple\_action.js} included unrelated tasks such as loading models, editing diagrams, and generating code. I wanted to separate those features while keeping each line's revision history.
 
-\solution I created a branch for each feature, moved its code into a separate file, then merged the branches. I updated the four script lists and added a test to check that they agree and load the core files first.
+\solution
+I created a branch for each feature, moved its code into a separate file, then merged the branches. I updated the four script lists and added a test to check that they agree and load the core files first.
 
-\result The editor now loads 22 feature files. The largest has 945 lines. I can still use \texttt{git blame} to find the change that introduced a particular line.
+\result
+The editor now loads 22 feature files. The largest has 945 lines.
+
+\impact
+I can review changes to one feature in its own file and still use \texttt{git blame} to trace each line to its original change.
 
 \screenshot[trim=330 25 1210 280,clip,height=5.8cm]{simon/2610/after.png}
 {The seven outlined folders group editor scripts by feature.}
