@@ -1,0 +1,39 @@
+\task{Draw enumerations on class diagrams}{\pr{2560}\quad \issue{1042}}
+\challenge The diagram showed \texttt{Student} and \texttt{Course} but left out the possible values of \texttt{Status} and \texttt{Level}. I also had to account for two classes declaring enumerations with the same name.
+
+\solution I gave each enumeration its own Graphviz box. For nested enumerations, I included the class name in the node ID. I added unit tests in \texttt{GvCdGeneratorTest.java}.
+
+\result The values appear beside the classes. If two classes each declare an enumeration called Level, Graphviz draws a separate box for each one.
+
+\begin{center}
+\includegraphics[width=.91\linewidth]{aryan/2560/comparison.png}\\
+\small The diagram on the right includes both the model-level and nested enumerations.
+\end{center}
+
+\continued{Aryan Gupta}
+\task{Limit editing in read-only diagrams}{\pr{2583}\quad \issue{2216}}
+I could still open editing menus and drag classes in a read-only Graphviz diagram. I added a check for the read-only setting in the menu and drag handlers. I also disabled edits through state tables.
+
+\result Readers can still focus on a class or hide it. The six editing actions appear only in editable diagrams. I added two browser tests to check both modes.
+
+\task{Keep temporary models out of search results}{\pr{2582}\quad \issue{1650}}
+\challenge I needed to identify links to temporary models. Checking the directory alone would have flagged the home page too, since visiting it can create a temporary directory.
+
+\solution In \texttt{umple.php}, I checked whether the model name in the URL starts with \texttt{tmp}. I added an HTTP test to check the HTML the server returns.
+
+\result Pages for temporary models now include \texttt{noindex}. Search engines can still index the home page, examples, and saved bookmarks.
+
+\task{Explain compiler warning W7002}{\pr{2562}\quad \issue{2218}}
+In my example, a \texttt{Supplier} can run in another virtual machine. It needs to access a \texttt{Product} remotely, but the product class does not support remote access. I explained why this triggers W7002 and linked the warning to a manual page with two runnable examples.
+
+\result The first example triggers the warning in UmpleOnline. In the second, marking \texttt{Product} as \texttt{distributable} clears it.
+
+\task{Document library and URL imports}{\pr{2550}\quad \issue{2540}}
+I updated the Use Statements page to list all three built-in pattern libraries. I also showed how to load a remote file from a raw HTTPS URL ending in \texttt{.ump}.
+
+\result Readers can copy \verb|use lib:PlayerRole.ump;| from the manual to load the pattern directly from the compiler.
+
+\task{Remove obsolete example menus}{\pr{2559}\quad \issue{2531}}
+I traced three warnings on every page load to a block of HTML comments in \texttt{umple.php}. PHP still ran the code inside the comments and tried to read three missing menu files.
+
+\result I removed the obsolete block. The warnings stopped, and the active Examples menu still displayed the same choices.

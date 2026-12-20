@@ -1,13 +1,26 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{graphicx}
-\usepackage[hidelinks]{hyperref}
-\newcommand{\pr}[1]{\href{https://github.com/umple/umple/pull/#1}{\##1}}
-\newcommand{\online}[1]{\href{https://github.com/umple/umpleonline/pull/#1}{\##1}}
-\title{Honours Report\\Contributions to Umple and UmpleOnline}
-\author{Raman Gupta \and Aryan Gupta \and Simon Tougas-Fryzuk}
-\date{}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\newcommand{\pr}[2][umple]{\href{https://github.com/umple/#1/pull/#2}{PR~\##2}}
+\newcommand{\issue}[2][umple]{\href{https://github.com/umple/#1/issues/#2}{Issue~\##2}}
+\newcommand{\task}[2]{\par\medskip\noindent\textbf{#1}\hfill{\small #2}\par\nobreak}
+\newcommand{\challenge}{\par\textbf{Challenge.} }
+\newcommand{\solution}{\par\textbf{Solution.} }
+\newcommand{\result}{\par\textbf{Result.} }
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcommand{\continued}[1]{\clearpage\noindent\textit{#1 (continued)}\par}
 \begin{document}
-\maketitle
+{\Large\bfseries CSI4900 - Umple and UmpleOnline Project Report\par}
+\textbf{Raman Gupta, Aryan Gupta, and Simon Tougas-Fryzuk}
 \input{chapters/introduction}
+\section*{Raman Gupta}
+\input{chapters/raman}
+\section*{Aryan Gupta}
+\input{chapters/aryan}
+\clearpage
+\section*{Simon Tougas-Fryzuk}
+\input{chapters/simon}
+\input{chapters/conclusion}
 \end{document}

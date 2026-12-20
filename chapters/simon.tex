@@ -1,0 +1,38 @@
+\task{Restore earlier versions of a model}{\pr{2547}\quad \issue{1923}}
+\challenge If I deleted a class by mistake and saved, I lost the only copy on the server. With the same model open in two tabs, I could also overwrite a recent edit by saving from the older tab.
+
+\solution I added version tracking in \texttt{version\_history.php} and put \emph{Restore Earlier Version} in the Save \& Load menu. Each save, tab rename, or tab deletion gets a version number. The server keeps a backup once at least five changes and two minutes have passed since the previous backup. It keeps up to 500 backups per model.
+
+\result I can preview a version, restore it, and undo the restore. When I return to an older tab, the editor offers to load the newer changes. I added PHP and browser tests for these cases.
+
+\begin{center}
+\includegraphics[width=.81\linewidth]{simon/2547/dialog.png}\\
+\small The preview shows that version 8 still contains \texttt{Professor}, which is missing from the current model.
+\end{center}
+
+\task{Delete a class by its exact name}{\pr{2608}\quad \issue{2605}}
+\challenge In OhHellWhist, deleting \texttt{Card} turned \verb|isA CardSet;| into \verb|et;|. Both \texttt{Trick} and \texttt{NotDealtCardSet} lost their superclass and gained an attribute named \texttt{et}.
+
+\solution I changed the editor to match the whole inheritance statement and check where a class name begins in an association. I also fixed a bug that removed one extra character after each match.
+
+\result My browser test deletes \texttt{Card} through the class menu. Both subclasses still inherit from \texttt{CardSet}, and the editor leaves references to \texttt{PlayingCard} and \texttt{topCard} intact.
+
+\continued{Simon Tougas-Fryzuk}
+\task{Keep compiler requests in separate directories}{\pr{2551}\quad \issue{2549}}
+\challenge When a client sent \texttt{filename=model.ump}, the compiler ran in a folder shared by all users. The client could get a permission error or receive classes the compiler had generated for someone else.
+
+\solution I changed \texttt{compiler\_config.php} to accept a filename only if it includes a model directory. I kept file loads and tab-save locks in that same directory.
+
+\result The server rejects a bare filename with HTTP 400. Clients that omit the filename get a fresh temporary directory. I added a browser test for these requests.
+
+\task{Repair manual links in compiler messages}{\pr{2530}\quad \issue{2218}}
+I checked the \emph{More information} links in six compiler messages. Five led to missing pages. I updated the links in \texttt{en.error} to point to the manual's \emph{Page Being Developed} entry.
+
+\result The page explained that the documentation was still in progress. Aryan later replaced the temporary link for W7002 with a manual page showing what triggers the warning and how to fix it.
+
+\task{Split the editor script by feature}{\pr{2610}\quad \issue{2356}}
+\challenge The 7,817 lines in \texttt{umple\_action.js} included unrelated tasks such as loading models, editing diagrams, and generating code. I wanted to separate those features while keeping each line's revision history.
+
+\solution I created a branch for each feature, moved its code into a separate file, then merged the branches. I updated the four script lists and added a test to check that they agree and load the core files first.
+
+\result The editor now loads 22 feature files. The largest has 945 lines. I can still use \texttt{git blame} to find the change that introduced a particular line.
