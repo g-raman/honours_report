@@ -2,7 +2,7 @@
 
 **Presenters:** Raman Gupta, Aryan Gupta, Simon Tougas-Fryzuk
 **Deck:** `presentation.html` (open it in a browser; press F for fullscreen, N for speaker notes)
-**Time limit:** 13 minutes for the presentation, then 2 minutes for questions. This script plans **12:50**, which leaves a 10-second buffer before the 13:00 mark.
+**Time limit:** 13 minutes for the presentation, then 2 minutes for questions. This script plans **11:40**, which leaves a 1:20 buffer before the 13:00 mark.
 
 > **About the demo steps.** Every step marked **[Placeholder]** is a suggested way to demo that pull request, based on its write-up in this repo. Adjust them to match how you actually plan to show each change. The timings stay the same.
 >
@@ -16,11 +16,11 @@
 | 2 | Umple intro | Slide 2: What is Umple | 0:15–0:45 | 0:30 | 0:45 |
 | 3 | Live demos: Raman (#2581, #2596, #2601) | Slide 3: Raman, Live demo | 0:45–4:45 | 4:00 | 4:45 |
 | 4 | Live demo: Simon (#2547) | Slide 4: Simon, Live demo | 4:45–7:45 | 3:00 | 7:45 |
-| 5 | Live demos: Aryan (#2582, #2583, #2560) | Slide 5: Aryan, Live demo | 7:45–11:45 | 4:00 | 11:45 |
-| 6 | Our pull requests (work log, live) | Slide 6: Our pull requests | 11:45–12:10 | 0:25 | 12:10 |
-| 7 | Next steps | Slide 7: What we would do next | 12:10–12:40 | 0:30 | 12:40 |
-| 8 | Closing | Slide 8: Questions? | 12:40–12:50 | 0:10 | 12:50 |
-| 9 | Questions | Slide 8: Questions? | 12:50–14:50 | 2:00 | 14:50 |
+| 5 | Live demos: Aryan (#2583, #2560) | Slide 5: Aryan, Live demo | 7:45–10:35 | 2:50 | 10:35 |
+| 6 | Our pull requests (work log, live) | Slide 6: Our pull requests | 10:35–11:00 | 0:25 | 11:00 |
+| 7 | Next steps | Slide 7: What we would do next | 11:00–11:30 | 0:30 | 11:30 |
+| 8 | Closing | Slide 8: Questions? | 11:30–11:40 | 0:10 | 11:40 |
+| 9 | Questions | Slide 8: Questions? | 11:40–13:40 | 2:00 | 13:40 |
 
 If a demo runs long, take the time from the work log, then shorten next steps to the new UmpleOnline theme. Aim to be on the Questions? slide by 13:00 at the latest.
 
@@ -147,19 +147,14 @@ Then take about 0:10 to switch screens:
 
 ---
 
-## 5. Aryan: live demos, 7:45–11:45 (4:00)
+## 5. Aryan: live demos, 7:45–10:35 (2:50)
 
 **Slide 5:** Live demo, Aryan.
 
 **Speaker: Aryan.** Start with a short summary while the slide is still up (about 0:20):
-> "My changes make UmpleOnline safer to share and its diagrams more complete. Temporary models stay out of search engines, read-only diagrams no longer offer editing menus, and enumerations now appear on class diagrams. Let me show you."
+> "My changes make UmpleOnline's diagrams safer to share and more complete. Read-only diagrams no longer offer editing menus, and enumerations now appear on class diagrams. Let me show you."
 
 Then take about 0:10 to switch screens:
-
-**#2582, keeping temporary UmpleOnline models out of search engines** (about 1:10)
-- [Placeholder] Create or open a temporary model so the URL contains `?model=tmp...`, then view the page source and find `<meta name="robots" content="noindex" />` in the `<head>`.
-- [Placeholder] Open the default UmpleOnline page or a bookmarked model and show that the tag is absent there, so examples and bookmarks stay indexable. Fallback: `aryan/2582/noindex.png`.
-- Say: *"Scratch models that people share aren't picked up by search engines, while examples and bookmarks still are."*
 
 **#2583, hiding editing menus in read-only Graphviz diagrams** (about 1:00)
 - [Placeholder] Open OhHellWhist in read-only mode (`?example=OhHellWhist&readOnly&diagramtype=GvClass`) and right-click Card. Only *Focus on this class* and *Do not show this class* appear.
@@ -175,7 +170,7 @@ Then take about 0:10 to switch screens:
 
 ---
 
-## 6. Our pull requests: 11:45–12:10 (0:25)
+## 6. Our pull requests: 10:35–11:00 (0:25)
 
 **Slide 6:** Work log, Our pull requests.
 
@@ -186,7 +181,7 @@ Then take about 0:10 to switch screens:
 
 ---
 
-## 7. Next steps: 12:10–12:40 (0:30)
+## 7. Next steps: 11:00–11:30 (0:30)
 
 **Slide 7:** What we would do next, four themes ending on the new UmpleOnline.
 
@@ -197,7 +192,7 @@ Then take about 0:10 to switch screens:
 
 ---
 
-## 8. Closing: 12:40–12:50 (0:10)
+## 8. Closing: 11:30–11:40 (0:10)
 
 **Slide 8:** Questions?
 
@@ -206,7 +201,7 @@ Then take about 0:10 to switch screens:
 
 ---
 
-## 9. Questions: 12:50–14:50 (2:00)
+## 9. Questions: 11:40–13:40 (2:00)
 
 Leave the Questions? slide up.
 
@@ -219,4 +214,4 @@ Leave the Questions? slide up.
 - [ ] Keep the repo screenshots ready as fallbacks.
 - [ ] Pre-filter the work log to the three of us.
 - [ ] Open `presentation.html` from the repo folder; the font and logo are embedded, so it works offline.
-- [ ] Do one timed run-through and aim to reach Questions? by 12:50.
+- [ ] Do one timed run-through and aim to reach Questions? by 11:40.
