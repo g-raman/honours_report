@@ -14,9 +14,9 @@
 |---|---|---|---|---|---|
 | 1 | Title and welcome | Slide 1: Improving Umple | 0:00–0:15 | 0:15 | 0:15 |
 | 2 | Umple intro | Slide 2: What is Umple | 0:15–0:45 | 0:30 | 0:45 |
-| 3 | Live demos: Raman (#2581, #2596, UmpleOnline #155) | Slide 3: Raman Gupta, Live demo | 0:45–4:45 | 4:00 | 4:45 |
-| 4 | Live demo: Simon (#2547) | Slide 4: Simon Tougas-Fryzuk, Live demo | 4:45–7:45 | 3:00 | 7:45 |
-| 5 | Live demos: Aryan (#2582, #2583, #2560) | Slide 5: Aryan Gupta, Live demo | 7:45–11:45 | 4:00 | 11:45 |
+| 3 | Live demos: Raman (#2581, #2596, UmpleOnline #155) | Slide 3: Raman, Live demo | 0:45–4:45 | 4:00 | 4:45 |
+| 4 | Live demo: Simon (#2547) | Slide 4: Simon, Live demo | 4:45–7:45 | 3:00 | 7:45 |
+| 5 | Live demos: Aryan (#2582, #2583, #2560) | Slide 5: Aryan, Live demo | 7:45–11:45 | 4:00 | 11:45 |
 | 6 | Our pull requests (work log, live) | Slide 6: Our pull requests | 11:45–12:20 | 0:35 | 12:20 |
 | 7 | Closing | Slide 7: Questions? | 12:20–12:30 | 0:10 | 12:30 |
 | 8 | Questions | Slide 7: Questions? | 12:30–14:30 | 2:00 | 14:30 |
@@ -47,7 +47,7 @@ If a demo runs long, take the time from the work log and the buffer. Aim to be o
 
 ## 3. Raman: live demos, 0:45–4:45 (4:00)
 
-**Slide 3:** Live demo, Raman Gupta.
+**Slide 3:** Live demo, Raman.
 
 **Speaker: Raman.** About 0:10 to switch screens, then:
 
@@ -74,7 +74,7 @@ If a demo runs long, take the time from the work log and the buffer. Aim to be o
 
 ## 4. Simon: live demo, 4:45–7:45 (3:00)
 
-**Slide 4:** Live demo, Simon Tougas-Fryzuk.
+**Slide 4:** Live demo, Simon.
 
 **Speaker: Simon.** About 0:10 to switch screens, then:
 
@@ -92,7 +92,7 @@ If a demo runs long, take the time from the work log and the buffer. Aim to be o
 
 ## 5. Aryan: live demos, 7:45–11:45 (4:00)
 
-**Slide 5:** Live demo, Aryan Gupta.
+**Slide 5:** Live demo, Aryan.
 
 **Speaker: Aryan.** About 0:10 to switch screens, then:
 
