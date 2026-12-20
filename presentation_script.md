@@ -31,7 +31,7 @@ If a demo runs long, take the time from the work log, then shorten next steps to
 **Slide 1:** Improving Umple, with the three names.
 
 **Speaker (suggested: Raman):**
-> "Hi everyone, we're Raman Gupta, Aryan Gupta and Simon Tougas-Fryzuk."
+> "Hi everyone, we're Raman Gupta, Aryan Gupta and Simon Tougas-Fryzuk. Our honours project this term was Improving Umple: we contributed fixes and new features to Umple and its online editor, UmpleOnline."
 
 ---
 
@@ -130,9 +130,12 @@ Return to the deck and advance to slide 4.
 
 **Slide 4:** Live demo, Simon.
 
-**Speaker: Simon.** About 0:10 to switch screens, then:
+**Speaker: Simon.** Start with a short summary while the slide is still up (about 0:20):
+> "My main change was version history in UmpleOnline. If you delete part of a model by mistake, or overwrite it from another tab, you can now preview an earlier version, restore it, and undo the restore. Let me show you."
 
-**#2547, restoring earlier versions of a model in UmpleOnline** (about 2:40)
+Then take about 0:10 to switch screens:
+
+**#2547, restoring earlier versions of a model in UmpleOnline** (about 2:20)
 - [Placeholder] Before presenting, prepare a saved UmpleOnline model that already has version history, including a version that contains a class such as Professor. Backups are kept only after at least five changes and two minutes, so this has to be set up in advance.
 - [Placeholder] Delete Professor from the model and save.
 - [Placeholder] Open Save & Load, choose **Restore Earlier Version**, and preview an earlier version that still contains Professor (`simon/2547/dialog.png`).
@@ -148,19 +151,22 @@ Return to the deck and advance to slide 4.
 
 **Slide 5:** Live demo, Aryan.
 
-**Speaker: Aryan.** About 0:10 to switch screens, then:
+**Speaker: Aryan.** Start with a short summary while the slide is still up (about 0:20):
+> "My changes make UmpleOnline safer to share and its diagrams more complete. Temporary models stay out of search engines, read-only diagrams no longer offer editing menus, and enumerations now appear on class diagrams. Let me show you."
+
+Then take about 0:10 to switch screens:
 
 **#2582, keeping temporary UmpleOnline models out of search engines** (about 1:10)
 - [Placeholder] Create or open a temporary model so the URL contains `?model=tmp...`, then view the page source and find `<meta name="robots" content="noindex" />` in the `<head>`.
 - [Placeholder] Open the default UmpleOnline page or a bookmarked model and show that the tag is absent there, so examples and bookmarks stay indexable. Fallback: `aryan/2582/noindex.png`.
 - Say: *"Scratch models that people share aren't picked up by search engines, while examples and bookmarks still are."*
 
-**#2583, hiding editing menus in read-only Graphviz diagrams** (about 1:10)
+**#2583, hiding editing menus in read-only Graphviz diagrams** (about 1:00)
 - [Placeholder] Open OhHellWhist in read-only mode (`?example=OhHellWhist&readOnly&diagramtype=GvClass`) and right-click Card. Only *Focus on this class* and *Do not show this class* appear.
 - [Placeholder] Open the editable OhHellWhist and right-click Card to show all the editing actions.
 - Say: *"Someone viewing a shared model can explore it but can't change it by accident."*
 
-**#2560, drawing enumeration boxes on class diagrams** (about 1:20)
+**#2560, drawing enumeration boxes on class diagrams** (about 1:10)
 - [Placeholder] Load a model with Student, Course, a model-level `Status` enum and a class-level `Level` enum, in the Graphviz class diagram view.
 - [Placeholder] Point out the new UML-style boxes with the `«enum»` stereotype and their literal values, beside Student and Course. Fallback: `aryan/2560/comparison.png` or `aryan/2560/umpleonline.png`.
 - Say: *"Enums used to be missing from the class diagram. Now the allowed values sit right beside the classes."*
