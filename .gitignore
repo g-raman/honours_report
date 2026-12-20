@@ -1,2 +1,4 @@
-/build/
+/build/*
+!/build/main.pdf
+!/build/presentation.html
 .DS_Store
