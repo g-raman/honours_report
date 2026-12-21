@@ -1,7 +1,7 @@
 # Improving Umple: Aryan’s Script
 
 **Slot:** 7:45–10:35 (2:50), slides 5 to 7 of `presentation.html`.
-**Before me:** Simon hands off with “Aryan will show you what that menu looks like in read-only mode.”
+**Before me:** Simon hands off with “Aryan will show you what UmpleOnline’s class menu looks like in read-only mode.”
 **After me:** advance to slide 8, the work log.
 
 **Slides 5 to 7:** my summary, then one screenshot slide per change. There’s no live demo, so stay in the deck the whole time.
@@ -14,7 +14,7 @@
 
 *Point to the editable menu on the left while describing the problem, then the read-only menu on the right.*
 
-> “Simon just used this menu to delete a class, which is what you want when it’s your own model. But UmpleOnline also lets you share a diagram as a read-only link, the kind you’d send someone just to look at. Before my change, that read-only diagram still showed the full menu you see on the left: add an attribute, rename the class, delete it, add a subclass or an association, change its colour. The menus on states, transitions, attributes and associations still worked too, and you could even drag classes around, so anyone viewing the link could change a model that was meant to be view-only. I changed the diagram so that in read-only mode every one of those editing actions is switched off, and the class menu keeps only the two options on the right: focus on this class, or hide it. The editable version keeps everything, and I added two automated browser tests to check both modes. The impact is that you can now share a read-only link on the live site and people can still explore the model by focusing on or hiding classes, without any risk of changing it by accident.”
+> “This menu lets you delete a class, which is what you want when it’s your own model. But UmpleOnline also lets you share a diagram as a read-only link, the kind you’d send someone just to look at. Before my change, that read-only diagram still showed the full menu you see on the left: add an attribute, rename the class, delete it, add a subclass or an association, change its colour. The menus on states, transitions, attributes and associations still worked too, and you could even drag classes around, so anyone viewing the link could change a model that was meant to be view-only. I changed the diagram so that in read-only mode every one of those editing actions is switched off, and the class menu keeps only the two options on the right: focus on this class, or hide it. The editable version keeps everything, and I added two automated browser tests to check both modes. The impact is that you can now share a read-only link on the live site and people can still explore the model by focusing on or hiding classes, without any risk of changing it by accident.”
 
 ### 9:20–10:35 · Slide 7: enumerations on class diagrams (#2560)
 
