@@ -48,28 +48,103 @@ If a demo runs long, take the time from the work log, then shorten next steps to
 
 ## 3. Raman: live demos, 0:45–4:45 (4:00)
 
-**Slide 3:** Live demo, Raman.
+**Before presenting**
 
-**Speaker: Raman.** About 0:10 to switch screens, then:
+Open the following tabs in order. Zoom in until the labels are easy to read and both the editor and diagram fit. Keep slide 3 open in the deck.
 
-**#2581, showing association classes in diagrams** (about 1:20)
-- [Placeholder] Open the Ticket model in UmpleOnline in the Graphviz class diagram view.
-- [Placeholder] Point out that Ticket attaches with a dashed line to a junction between Performance and TicketHolder, so it reads as one relationship with its own data. Mention that before, the two lines looked like separate associations.
-- [Placeholder] Point out that role names and multiplicities stay at the participant ends. Fallback if the live view fails: `raman/2581/before.png` and `raman/2581/after.png`.
-- Say: *"A ticket belongs to one holder for one performance. The diagram now shows that Ticket describes the relationship itself."*
+1. [Original Ticket diagram](raman/2581/before.png)
+2. [Ticket in classic UmpleOnline](https://try.umple.org/umpleonline/umple.php?diagramtype=GvClass&text=class%20Performance%20%7B%0A%20%20date%3B%0A%20%20title%3B%0A%7D%0Aclass%20TicketHolder%20%7B%0A%20%20name%3B%0A%7D%0AassociationClass%20Ticket%20%7B%0A%20%20*%20Performance%3B%0A%20%20*%20TicketHolder%3B%0A%20%20seatNumber%3B%0A%7D)
+3. [Enrollment in classic UmpleOnline](https://try.umple.org/umpleonline/umple.php?diagramtype=GvClass&text=class%20Student%20%7B%7D%0Aclass%20Course%20%7B%7D%0Aclass%20Extra%20%7B%7D%0A%0AassociationClass%20Enrollment%20%7B%0A%20%20*%20Student%3B%0A%20%20*%20Course%3B%0A%7D)
+4. [Filtered Enrollment](https://try.umple.org/umpleonline/umple.php?diagramtype=GvClass&text=class%20Student%20%7B%7D%0Aclass%20Course%20%7B%7D%0Aclass%20Extra%20%7B%20*%20-%3E%201%20Enrollment%3B%20%7D%0A%0AassociationClass%20Enrollment%20%7B%0A%20%20*%20Student%3B%0A%20%20*%20Course%3B%0A%7D%0Afilter%20%7B%20include%20Enrollment%2C%20Extra%3B%20%7D) as a backup.
+5. [UmpleOnline V2](https://newumpleonline.umple.org/). Skip the tour, choose **GraphViz Class Diagram** and paste this into a fresh editor.
 
-**#2596, editing and filtering association classes** (about 1:20)
-- [Placeholder] Open the Enrollment association-class model.
-- [Placeholder] Use Add Association and click the junction to show that the association class (Enrollment) is targeted, not a participant.
-- [Placeholder] Apply a filter that keeps only Enrollment and Extra, and show that the junction and dashed line disappear cleanly when every participant is hidden, with no dangling junction. Fallback: `raman/2596/filtered.png`.
-- Say: *"You can connect an association straight to the association class, and filtering no longer leaves a dangling junction."*
+```umple
+class X {
+  // 1--*Y;
+  1--*Y; String next;
+}
+class Y {}
+```
 
-**UmpleOnline #155, selecting association source from a class diagram** (about 1:00)
-- [Placeholder] In the class diagram, click an association line.
-- [Placeholder] Show that exactly the association declaration is selected in the source editor, ending at its semicolon, even when the declaration is written in the other endpoint class or compactly, like `1--*Y;`.
-- Say: *"Clicking an edge takes you straight to the declaration that defines it."*
+**Rehearse the V2 click first.** Click the middle of the line between X and Y. During rehearsal the public site selected the entire class. If that still happens, use the terminal comparison below. If it selects only the statement, show that directly. Click elsewhere to reset the selection.
 
-*About 0:10: return to the deck, go to slide 4, and hand the computer to Simon.*
+<details>
+<summary>Prepare the terminal comparison for #155 before the talk</summary>
+
+On the presentation computer, run this once with GitHub CLI and Bun. It downloads the selection function from the merged PR into a temporary directory and runs it on the same example. Leave that terminal open. During the talk, press ↑ then Enter to repeat the last command offline.
+
+```sh
+demo_dir=$(mktemp -d)
+cd "$demo_dir"
+gh api 'repos/umple/umpleonline/contents/frontend/src/components/editor/diagramSelection.ts?ref=080519d32e9db3522f31c3bc9a5052428adec7d5' -H 'Accept: application/vnd.github.raw+json' > diagramSelection.ts
+bun -e 'import {findDiagramRange} from "./diagramSelection.ts";
+const code = "class X {\n  // 1--*Y;\n  1--*Y; String next;\n}\nclass Y {}";
+const {from,to} = findDiagramRange(code,{name:"X->Y",kind:"edge"});
+console.log(code, "\n\nSelected:",code.slice(from,to).trim())'
+```
+
+Expected output ends with `Selected: 1--*Y;`. If the terminal is unavailable, open the [regression test](raman/155/regression.png) and point to the expected selection on the last line.
+
+</details>
+
+**Last setup step:** Copy `filter { include Enrollment, Extra; }` to the clipboard after preparing V2 and the terminal.
+
+### 0:45–0:55 · Slide 3
+
+> “I worked on how you read a relationship in a diagram, how you edit it, and how you find the code behind it. Let’s start with a concert ticket.”
+
+### 0:55–2:15 · Show the relationship (#2581)
+
+**0:55** Open the original diagram. Point to `seatNumber` in Ticket.
+
+> “Say I have seat 12 for tonight’s show. Tomorrow I might sit somewhere else, and someone else might have seat 12. So where does that seat number belong? It belongs on my ticket for that particular performance.”
+
+**1:20** Trace the two solid lines in the original. Switch to the live Ticket tab. Point to `associationClass Ticket` in the editor, then follow the dashed line from Ticket to the dot.
+
+> “The old drawing made these look like two independent links. In the model, Ticket is an association class. That means the relationship itself carries data. I changed the parser to identify the participants, then changed how Graphviz draws them.”
+
+**1:50** Trace the solid path from TicketHolder through the dot to Performance. Pause at each star.
+
+> “One person can attend several performances, and each performance can have many ticket holders. That’s what the stars at the ends tell us. The dashed line shows where the seat number fits in. Now, what should happen if I click that dot?”
+
+If the model fails to load, use the [updated diagram](raman/2581/after.png).
+
+### 2:15–3:35 · Edit and filter the relationship (#2596)
+
+**2:15** Open Enrollment. Point to Student, Course, and the junction. Identify Extra as the disconnected class.
+
+> “Here the relationship is a student’s enrollment in a course. Imagine Extra is a lab kit. I want to assign it to this particular enrollment. If I attach it to the student, I lose which course it’s for.”
+
+**2:40** Right-click the **Extra** class name, choose **Add Association**, then click the **small dot** between Student and Course. Pause while the diagram redraws. Point to `* -> 1 Enrollment;` inside Extra.
+
+> “The dot only exists in the drawing. I changed the editor to look up the class behind it. You can see the new line here in Extra. It points to Enrollment.”
+
+**3:05** On a new line after the final closing brace, paste `filter { include Enrollment, Extra; }`. If the click missed or time is short, switch directly to the filtered tab.
+
+> “Now I’ll hide Student and Course. Watch the middle of the diagram. The junction and dashed line disappear because both participants are hidden. The link I just added stays visible because Extra and Enrollment are still here.”
+
+Offline fallback: [filtered diagram](raman/2596/filtered.png).
+
+### 3:35–4:35 · Find the source statement (UmpleOnline #155)
+
+**3:35** Switch to V2. Point to the commented line and the real declaration directly below it.
+
+> “The same text appears twice. This one is a comment. The next one defines the relationship, and there’s another attribute on the same line. If I click the line between X and Y, how much text should the editor select?”
+
+**3:55** Click the middle of the line. Choose the cue that matches the screen.
+
+- **Whole class selected:** “That’s the original problem. The selection includes the entire class. Here’s the same click passed to the selection function from my merged change.” Switch to the prepared terminal and rerun the command. Point to `Selected: 1--*Y;`.
+- **Only the declaration selected:** “There’s the selection. It skips the comment and stops at the first semicolon. The attribute beside it stays outside.”
+
+**4:20** Point out where the selection ends.
+
+> “I search both classes because either one can declare the relationship. I skip comments and quoted text, then stop at the semicolon. That leaves me with just the statement I want to edit.”
+
+### 4:35–4:45 · Hand off to Simon
+
+Return to the deck and advance to slide 4.
+
+> “That’s how I find and edit a relationship. Simon will show you how to get your work back if you save the wrong change.”
 
 ---
 
