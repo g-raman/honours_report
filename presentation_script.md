@@ -70,7 +70,8 @@ Open the following tabs in order. Zoom in until the labels are easy to read and 
 2. [Ticket in classic UmpleOnline](https://try.umple.org/umpleonline/umple.php?diagramtype=GvClass&text=class%20Performance%20%7B%0A%20%20date%3B%0A%20%20title%3B%0A%7D%0Aclass%20TicketHolder%20%7B%0A%20%20name%3B%0A%7D%0AassociationClass%20Ticket%20%7B%0A%20%20*%20Performance%3B%0A%20%20*%20TicketHolder%3B%0A%20%20seatNumber%3B%0A%7D)
 3. [Enrollment in classic UmpleOnline](https://try.umple.org/umpleonline/umple.php?diagramtype=GvClass&text=class%20Student%20%7B%7D%0Aclass%20Course%20%7B%7D%0Aclass%20Extra%20%7B%7D%0A%0AassociationClass%20Enrollment%20%7B%0A%20%20*%20Student%3B%0A%20%20*%20Course%3B%0A%7D)
 4. [Filtered Enrollment](https://try.umple.org/umpleonline/umple.php?diagramtype=GvClass&text=class%20Student%20%7B%7D%0Aclass%20Course%20%7B%7D%0Aclass%20Extra%20%7B%20*%20-%3E%201%20Enrollment%3B%20%7D%0A%0AassociationClass%20Enrollment%20%7B%0A%20%20*%20Student%3B%0A%20%20*%20Course%3B%0A%7D%0Afilter%20%7B%20include%20Enrollment%2C%20Extra%3B%20%7D) as a backup.
-5. [Unicycle wheel replacement in classic UmpleOnline](https://try.umple.org/umpleonline/umple.php?diagramtype=GvClass&text=class%20Vehicle%20%7B%7D%0Aclass%20Wheel%20%7B%7D%0Aclass%20Bicycle%20%7B%20isA%20Vehicle%3B%20%7D%0Aclass%20Unicycle%20%7B%20isA%20Vehicle%3B%20%7D%0Aassociation%20%7B%200..1%20Vehicle%20--%200..*%20Wheel%3B%20%7D%0Aassociation%20%7B%200..1%20Bicycle%20vehicle%20--%200..2%20Wheel%3B%20%7D%0Aassociation%20%7B%200..1%20Unicycle%20vehicle%20--%200..1%20Wheel%3B%20%7D%0A%0Aclass%20Demo%20%7B%0A%20%20public%20static%20void%20main%28String%5B%5D%20args%29%20%7B%0A%20%20%20%20Unicycle%20bike%20%3D%20new%20Unicycle%28%29%3B%0A%20%20%20%20Wheel%20first%20%3D%20new%20Wheel%28%29%3B%0A%20%20%20%20Wheel%20spare%20%3D%20new%20Wheel%28%29%3B%0A%20%20%20%20first.setVehicle_Unicycle%28bike%29%3B%0A%20%20%20%20spare.setVehicle_Unicycle%28bike%29%3B%0A%20%20%20%20System.out.print%28%22Wheel%20count%3A%20%22%29%3B%20System.out.println%28bike.numberOfWheels%28%29%29%3B%0A%20%20%20%20System.out.print%28%22Old%20wheel%20detached%3A%20%22%29%3B%20System.out.println%28%28first.getVehicle%28%29%20%3D%3D%20null%29%29%3B%0A%20%20%20%20System.out.print%28%22Spare%20attached%3A%20%22%29%3B%20System.out.println%28%28spare.getVehicle%28%29%20%3D%3D%20bike%29%29%3B%0A%20%20%7D%0A%7D). Wait for the diagram to load. Under **Generate**, select **Java Code** and click **Execute It** once to check the output. Keep the [setter comparison](raman/2601/setter.png) ready if the service is slow.
+5. [Before the fix: Java compiler output](raman/2601/before.txt). Zoom in on the first error in Wheel.java.
+6. [Unicycle wheel replacement in classic UmpleOnline](https://try.umple.org/umpleonline/umple.php?diagramtype=GvClass&text=class%20Vehicle%20%7B%7D%0Aclass%20Wheel%20%7B%7D%0Aclass%20Bicycle%20%7B%20isA%20Vehicle%3B%20%7D%0Aclass%20Unicycle%20%7B%20isA%20Vehicle%3B%20%7D%0Aassociation%20%7B%200..1%20Vehicle%20--%200..*%20Wheel%3B%20%7D%0Aassociation%20%7B%200..1%20Bicycle%20vehicle%20--%200..2%20Wheel%3B%20%7D%0Aassociation%20%7B%200..1%20Unicycle%20vehicle%20--%200..1%20Wheel%3B%20%7D%0A%0Aclass%20Demo%20%7B%0A%20%20public%20static%20void%20main%28String%5B%5D%20args%29%20%7B%0A%20%20%20%20Unicycle%20bike%20%3D%20new%20Unicycle%28%29%3B%0A%20%20%20%20Wheel%20first%20%3D%20new%20Wheel%28%29%3B%0A%20%20%20%20Wheel%20spare%20%3D%20new%20Wheel%28%29%3B%0A%20%20%20%20first.setVehicle_Unicycle%28bike%29%3B%0A%20%20%20%20spare.setVehicle_Unicycle%28bike%29%3B%0A%20%20%20%20System.out.print%28%22Wheel%20count%3A%20%22%29%3B%20System.out.println%28bike.numberOfWheels%28%29%29%3B%0A%20%20%20%20System.out.print%28%22Old%20wheel%20detached%3A%20%22%29%3B%20System.out.println%28%28first.getVehicle%28%29%20%3D%3D%20null%29%29%3B%0A%20%20%20%20System.out.print%28%22Spare%20attached%3A%20%22%29%3B%20System.out.println%28%28spare.getVehicle%28%29%20%3D%3D%20bike%29%29%3B%0A%20%20%7D%0A%7D). Wait for the diagram to load. Under **Generate**, select **Java Code** and click **Execute It** once to check the output. Keep the [setter comparison](raman/2601/setter.png) ready if the service is slow.
 
 **Last setup step:** Copy `filter { include Enrollment, Extra; }` to the clipboard.
 
@@ -111,7 +112,7 @@ If the site stalls, compare the [original drawing](raman/2581/before.png) with t
 
 **2:09 · Switch to Enrollment.**
 
-> “That dot makes the diagram easier to read. What happens when I click it?”
+> “Can I use that dot to connect another class to Enrollment?”
 
 ### 2:15–3:35 · #2596 · Editing and filtering Enrollment
 
@@ -119,15 +120,33 @@ If the site stalls, compare the [original drawing](raman/2581/before.png) with t
 
 > “In this model, Enrollment records one student taking one course. Imagine Extra is a lab kit issued for that course. I wanted to connect the kit to the enrollment, but clicking the dot didn’t tell the editor which class to use.”
 
-**2:38 · Right-click the name Extra, choose Add Association, then click the small dot between Student and Course.** Wait for the editor to update.
+**2:38 · Add the association.**
+
+1. Right-click **Extra** in the diagram.
+2. Choose **Add Association** from the context menu.
+3. Left-click the **tiny hollow circle** directly above Enrollment, where the two solid lines from Student and Course meet.
+
+Clicking the dashed line can highlight the Enrollment source. If `class Extra {}` is still empty, zoom in and repeat from step 1.
 
 > “The editor needs a class name to write the new line of code. The dot has its own name inside Graphviz, but there’s no class with that name in the source. I changed the click handler to look up the class the dot represents.”
 
-**3:00 · Point to `* -> 1 Enrollment;` inside Extra.**
+**3:00 · Show the code Umple added inside Extra.**
+
+```umple
+class Extra {
+  * -> 1 Enrollment;
+}
+```
 
 > “You can see the result inside Extra. Each kit points to one enrollment, and one enrollment can have several kits. The editor picked Enrollment even though I clicked the dot.”
 
-**3:15 · Paste `filter { include Enrollment, Extra; }` on a new line outside the classes.** Let the diagram redraw.
+**3:15 · Filter the diagram.** Paste this on a new line after the last closing brace.
+
+```umple
+filter { include Enrollment, Extra; }
+```
+
+Wait for the diagram to redraw. Point to the remaining link between **Extra** and **Enrollment**. Student, Course, the hollow circle and the dashed line should all disappear.
 
 > “The filter hides Student and Course. The editor used to leave a dangling dot. Now it checks for visible participants, so the dot disappears and my new link stays.”
 
@@ -144,19 +163,23 @@ If you miss the dot, switch to the preloaded filtered tab. If the site stalls, u
 
 </details>
 
-**3:29 · Switch to Unicycle.**
+**3:29 · Switch to the [original compiler output](raman/2601/before.txt).**
 
-> “For my last demo, I’ll switch to a bug in the Java generator.”
+> “For my last demo, I’ll show you a bug in the Java generator.”
 
 ### 3:35–4:35 · #2601 · Replacing a wheel in generated Java
 
-**3:35 · Show the model.** Point to `0..* Wheel` on Vehicle and `0..1 Wheel` on Unicycle.
+**3:35 · Before.** Point to `getWheel()`, then `required: int` and `found: no arguments`. This is the actual output from compiling the demo with the older local Umple build. Skip the other three errors.
 
-> “This model was valid Umple, but the Java it generated wouldn’t compile. A vehicle can have any number of wheels. A unicycle limits that to one, but it still inherits the collection that Vehicle uses to store wheels.”
+> “Umple accepted my model and generated Java. But when I compiled that Java, I got four errors. Here, the generator called getWheel without an index. The method it inherited needs one.”
 
-**3:54 · Point to the two `setVehicle_Unicycle` calls.** Select **Java Code** and click **Execute It**.
+**3:50 · Switch to the live Unicycle tab.** Point to `0..* Wheel` on Vehicle and `0..1 Wheel` on Unicycle.
 
-> “The generator assumed that one wheel meant a singular method name. It tried to call getWheel with no arguments. The inherited collection method is getWheels, plural. I changed the generator to look up the inherited name.”
+> “A vehicle can have many wheels. A unicycle can have at most one, but it still inherits the collection. I fixed the generator to use getWheels, plural, to access that collection.”
+
+**4:05 · After.** Point to the two `setVehicle_Unicycle` calls. Select **Java Code** and click **Execute It**.
+
+> “Here’s the same model with the fix. I’ll attach a wheel, then replace it with a spare.”
 
 **4:13 · Point to each line under Execution Output.**
 
