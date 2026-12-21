@@ -5,10 +5,10 @@ Edit the title and author in `main.tex`. Write chapters in `chapters/` and inclu
 With latexmk and pdfLaTeX installed, run this from the repository root to build the PDF and rebuild when you save changes.
 
 ```sh
-latexmk -pdf -pvc -outdir=build main.tex
+latexmk -pdf -pvc -jobname=58_FinalReport_UmpleAndUmpleOnline -outdir=build main.tex
 ```
 
-Open `build/main.pdf` to read the report.
+Open `build/58_FinalReport_UmpleAndUmpleOnline.pdf` to read the report.
 
 ## Pull request contributions
 
