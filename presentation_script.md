@@ -258,33 +258,37 @@ Return to the deck and advance to slide 4.
 
 **Before presenting:** Open the [#2547 demo model](https://try.umple.org/umpleonline/umple.php?diagramtype=GvClass&text=class%20Student%20%7B%0A%20%20name%3B%0A%20%20Integer%20studentNumber%3B%0A%20%20%2A%20--%20%2A%20Course%3B%0A%7D%0A%0Aclass%20Course%20%7B%0A%20%20title%3B%0A%20%20Integer%20credits%3B%0A%7D%0A%0Aclass%20Professor%20%7B%0A%20%20name%3B%0A%20%20office%3B%0A%20%201%20--%20%2A%20Course%3B%0A%7D%0A) in its own tab and don’t reload it, because reloading a `text=` link starts a new model. The server backs up the model as it was first loaded, with Professor, and that backup appears as Version 0. For a fuller list, make five small edits at least two minutes before presenting, then one more, so an automatic backup also appears. Open the [old deletion result](simon/2608/before.png) and a fresh [OhHellWhist example](https://try.umple.org/umpleonline/umple.php?example=OhHellWhist&diagramtype=GvClass) in separate tabs.
 
-### 4:45–6:35 · Restore an earlier version (#2547)
+### 4:45–6:55 · Restore an earlier version (#2547)
 
-> **Pacing.** This segment is dense. Talk while you click, and skip the line marked *(optional)* if you’re behind. The technical notes below cover the rest for questions.
+> **Pacing.** About 300 words, so talk while you click. If you’re behind, drop the sentence about thinning (about 15 seconds). The technical notes below cover it for questions.
 
 **4:45 · Intro**
 
-> “My main feature is version history for UmpleOnline. Before it, the server kept just one copy of each model, so one bad save, or another browser tab saving over your work, lost it for good. Now the server keeps a history you can preview, restore and undo.”
+> “One of the PRs I worked on this semester is model versioning in UmpleOnline. Before, the server kept just one copy of each model, so one bad save, or another browser tab saving over your work, could make you lose it. Now the server keeps a history of each model, which you can preview, restore and undo.”
 
-**5:05** Switch to the demo model. Delete the Professor class and wait a moment for it to save.
+**5:10** Switch to the demo model. Delete the Professor class and pause briefly while it saves.
 
-> “While that saves, here’s what happens on the server. The editor saves about a second and a half after I stop typing. Each save that really changes the text, and each tab rename or deletion, goes through one PHP class, VersionHistory, and gets the next version number. That number is kept in the name of a marker file next to the model.”
+> “For example, if I delete this Professor class and wait about a second and a half after I stop typing, the editor automatically saves it as a new version. Each save that changes the model gets its own version number on the server.”
 
 **5:30** Open **Save & Load → Restore Earlier Version**. Point to the version numbers and times in the list.
 
-> “Not every version becomes a backup, or we’d fill the disk. A backup is a full copy of the model’s files, and the server makes one only after at least five changes and at least two minutes since the last backup. Both must hold, and a change means a saved edit, not a keystroke. It also backs up before the first change, before any restore, and before an out-of-date tab overwrites newer work.”
+> “Not every version becomes a backup, or the server’s storage would fill up. A backup is a full copy of the model, and the server makes one only after at least five changes and at least two minutes since the last backup. Both must hold, and a change is a saved edit, not a keystroke. These settings are configurable on the server side. It also backs up before the first change, before any restore, and before an out-of-date tab overwrites newer work. Older backups are thinned out over time: everything from the last half hour, then one per five minutes up to two hours, and so on down to one per month, with a cap of 500.”
 
-*(optional)*
+**6:20** Select the backup containing Professor ([screenshot](simon/2547/dialog.png)).
 
-> “Older backups thin out over time, on the schedule from the issue: everything from the last half hour, then one per five minutes up to two hours, and so on down to one per month, with a cap of 500. Files that haven’t changed are hard links, so they take no extra space.”
+> “I can check the preview to make sure Professor is in this version before I restore it.”
 
-**6:00** Select the backup containing Professor ([screenshot](simon/2547/dialog.png)). Compare its preview with the current source, click **Restore this version**, then point to [Undo restore](simon/2547/restored.png).
+Click **Restore this version**.
 
-> “I can check that Professor is in this version before I restore it. The restore is recorded as a new version, and the server backs up what I had just before. That backup is what Undo restore brings back, so even restoring the wrong version can’t lose work.”
+> “Now the restored version is loaded. Before restoring, the server also backed up what I had, and Undo restore brings that back.”
 
-**6:20** If time allows, show the [prompt in an older tab](simon/2547/conflict.png).
+Click **Undo restore** in the top bar ([screenshot](simon/2547/restored.png)).
 
-> “Each tab remembers the version it loaded. When I come back to a tab, it asks the server for the current version, and if another tab saved since, it offers to load it. If an old tab saves anyway, the server backs up the newer work first.”
+> “As you can see, restoring the wrong version won’t lose any work.”
+
+**6:40** Optionally show the [prompt in an older tab](simon/2547/conflict.png).
+
+> “Also, each tab remembers the version it loaded. When I come back to a tab, it asks the server for the current version, and if there’s a newer one, it offers to load it.”
 
 <details>
 <summary>Technical details for #2547 (for Q&A)</summary>
@@ -319,19 +323,19 @@ Return to the deck and advance to slide 4.
 
 </details>
 
-### 6:35–7:35 · Delete Card and keep CardSet (#2608)
+### 6:55–7:35 · Delete Card and keep CardSet (#2608)
 
-**6:35 · Intro** Show the [old result](simon/2608/before.png) and point to `et;` in the source.
+**6:55 · Intro** Show the [old result](simon/2608/before.png) and point to `et;` in the source.
 
-> “My second fix was about what happens when you delete a class. Deleting Card also broke two classes that inherited from CardSet. I changed the editor to match the full class name.”
+> “My second fix is about deleting a class. Before, deleting Card also broke the two classes that inherit from CardSet, leaving just the letters ‘et’.”
 
-**6:50** Switch to OhHellWhist. Point to the two lines connecting Trick and NotDealtCardSet to CardSet.
+**7:05** Switch to OhHellWhist. Point to the lines from Trick and NotDealtCardSet to CardSet, then right-click **Card** and choose **Delete Class**.
 
-> “Watch these two lines. Both classes inherit from CardSet. What should happen to them when I delete Card?”
+> “Watch these two lines while I delete Card.”
 
-**7:05** Right-click **Card**, choose **Delete Class** and let the diagram redraw. Point to both `isA CardSet;` statements.
+**7:15** Once the diagram redraws, point to both `isA CardSet;` statements.
 
-> “Both lines are still there. Before the fix, the editor removed part of that inheritance statement and left just these two letters, ‘et’. Umple treated them as a new attribute. My regression test repeats this deletion through the same menu.”
+> “Both are still there, because the editor now matches the whole class name. A regression test repeats this deletion through the same menu.”
 
 Offline fallback: compare the [original](simon/2608/before.png) and [corrected](simon/2608/after.png) diagrams.
 
@@ -339,7 +343,7 @@ Offline fallback: compare the [original](simon/2608/before.png) and [corrected](
 <summary>Technical details for #2608 (for Q&A)</summary>
 
 - The bug was in `Action.deleteClass`, then in `umple_action.js` and now in `scripts/graphviz/umple_action_gv_class_menu.js` after #2610. It edits the model text with regular expressions.
-- `isA\s+Card` also matched the start of `isA CardSet;`. The code then deleted one extra character after the match, meant to be the `;`. Together, that removed `isA CardS` and left `et;`. The pattern is now `isA\s+Card\s*;`, and the extra character is no longer removed.
+- `isA\s+Card` also matched the start of `isA CardSet;`. The code then deleted one extra character after the match, meant to be the `;`. Together, that removed `isA CardS` and left `et;`. Umple then read `et;` as a new attribute called `et`, so the model still compiled, but both classes had silently lost their superclass. The pattern is now `isA\s+Card\s*;`, and the extra character is no longer removed.
 - The two association patterns now require a word boundary (`\b`) before the class name, so deleting Card no longer removes associations to `PlayingCard` or with the role name `topCard`.
 - The regression page `testsuite/javascript/delete_class_menu.html` clicks the real right-click menu in four cases:
   - sibling `isA CardSet;` statements are kept
