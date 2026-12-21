@@ -48,6 +48,20 @@ If a demo runs long, take the time from the work log, then shorten next steps to
 
 ## 3. Raman: live demos, 0:45–4:45 (4:00)
 
+<details>
+<summary>Issue summaries for Raman</summary>
+
+- [Issue #2026](https://github.com/umple/umple/issues/2026) · [PR #2581](https://github.com/umple/umple/pull/2581) · Ticket looked like two separate links. I added a junction and a dashed line to show that the ticket describes the relationship between a holder and a performance.
+- [Issue #2588](https://github.com/umple/umple/issues/2588) · [PR #2596](https://github.com/umple/umple/pull/2596) · The editor couldn’t tell which class a junction represented. I made it select Enrollment and hide the junction when all participants are filtered out.
+- [Issue #2212](https://github.com/umple/umple/issues/2212) · [PR #2601](https://github.com/umple/umple/pull/2601) · A unicycle inherits a collection of wheels, but the generator called missing singular methods. I fixed the Java so replacing a wheel also detaches the old one.
+
+**Other contributions for Q&A**
+
+- [Issue #2257](https://github.com/umple/umple/issues/2257) · [PR #155](https://github.com/umple/umpleonline/pull/155) · Clicking an association could select a whole class. My V2 change searches both classes and selects the declaration through its semicolon, skipping comments and strings.
+- [Issue #5](https://github.com/umple/umpleonline/issues/5) · [PR #144](https://github.com/umple/umpleonline/pull/144) · Older projects could span several files. I made V2 open the saved tabs and layout together and give shared links priority over a previous browser session.
+
+</details>
+
 **Before presenting**
 
 Open the following tabs in order. Zoom in until the labels are easy to read and both the editor and diagram fit. Keep slide 3 open in the deck.
@@ -128,6 +142,20 @@ Return to the deck and advance to slide 4.
 
 ## 4. Simon: live demo, 4:45–7:45 (3:00)
 
+<details>
+<summary>Issue summaries for Simon</summary>
+
+- [Issue #1923](https://github.com/umple/umple/issues/1923) · [PR #2547](https://github.com/umple/umple/pull/2547) · Saving a mistake could overwrite the only server copy. I added version history so users can preview an earlier model, restore it and undo the restore.
+
+**Other contributions for Q&A**
+
+- [Issue #2605](https://github.com/umple/umple/issues/2605) · [PR #2608](https://github.com/umple/umple/pull/2608) · Deleting Card also broke classes that inherited from CardSet. I changed deletion to match complete names so those subclasses keep their parent.
+- [Issue #2549](https://github.com/umple/umple/issues/2549) · [PR #2551](https://github.com/umple/umple/pull/2551) · A bare filename could send several users’ builds to one folder. I made the compiler reject that input and give clients a fresh directory when they omit the filename.
+- [Issue #2218](https://github.com/umple/umple/issues/2218) · [PR #2530](https://github.com/umple/umple/pull/2530) · Five manual links led to missing pages. I updated six compiler messages to point to a working placeholder while the documentation was being written.
+- [Issue #2356](https://github.com/umple/umple/issues/2356) · [PR #2610](https://github.com/umple/umple/pull/2610) · One 7,817-line file handled most editor actions. I split it into 22 feature files, preserved line history and added a test for script load order.
+
+</details>
+
 **Slide 4:** Live demo, Simon.
 
 **Speaker: Simon.** Start with a short summary while the slide is still up (about 0:20):
@@ -148,6 +176,21 @@ Then take about 0:10 to switch screens:
 ---
 
 ## 5. Aryan: live demos, 7:45–10:35 (2:50)
+
+<details>
+<summary>Issue summaries for Aryan</summary>
+
+- [Issue #2216](https://github.com/umple/umple/issues/2216) · [PR #2583](https://github.com/umple/umple/pull/2583) · Read-only diagrams still let users edit and drag classes. I disabled those actions while keeping the options to focus on a class or hide it.
+- [Issue #1042](https://github.com/umple/umple/issues/1042) · [PR #2560](https://github.com/umple/umple/pull/2560) · Class diagrams omitted enumeration values. I added a box for each enumeration and included its owner in the identifier so classes can reuse the same name.
+
+**Other contributions for Q&A**
+
+- [Issue #1650](https://github.com/umple/umple/issues/1650) · [PR #2582](https://github.com/umple/umple/pull/2582) · Search engines could index temporary model links. I added noindex to those pages while keeping examples and saved bookmarks eligible for indexing.
+- [Issue #2218](https://github.com/umple/umple/issues/2218) · [PR #2562](https://github.com/umple/umple/pull/2562) · W7002 linked to a placeholder. I wrote two runnable examples showing why a remote Supplier needs access to Product and how making Product distributable clears the warning.
+- [Issue #2540](https://github.com/umple/umple/issues/2540) · [PR #2550](https://github.com/umple/umple/pull/2550) · The manual left out two ways to import models. I documented the three built-in pattern libraries and showed how to load a remote .ump file over HTTPS.
+- [Issue #2531](https://github.com/umple/umple/issues/2531) · [PR #2559](https://github.com/umple/umple/pull/2559) · PHP still ran inside commented-out menus and logged three missing-file warnings per visit. I removed the obsolete code and kept the visible menu intact.
+
+</details>
 
 **Slide 5:** Live demo, Aryan.
 
