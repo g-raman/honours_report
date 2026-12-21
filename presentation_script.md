@@ -14,7 +14,7 @@
 |---|---|---|---|---|---|
 | 1 | Title and welcome | Slide 1: Improving Umple | 0:00–0:15 | 0:15 | 0:15 |
 | 2 | Umple intro | Slide 2: What is Umple | 0:15–0:45 | 0:30 | 0:45 |
-| 3 | Live demos: Raman (#2581, #2596, UmpleOnline #155) | Slide 3: Raman, Live demo | 0:45–4:45 | 4:00 | 4:45 |
+| 3 | Live demos: Raman (#2581, #2596, #2601) | Slide 3: Raman, Live demo | 0:45–4:45 | 4:00 | 4:45 |
 | 4 | Live demo: Simon (#2547) | Slide 4: Simon, Live demo | 4:45–7:45 | 3:00 | 7:45 |
 | 5 | Live demos: Aryan (#2582, #2583, #2560) | Slide 5: Aryan, Live demo | 7:45–11:45 | 4:00 | 11:45 |
 | 6 | Our pull requests (work log, live) | Slide 6: Our pull requests | 11:45–12:10 | 0:25 | 12:10 |
@@ -56,42 +56,13 @@ Open the following tabs in order. Zoom in until the labels are easy to read and 
 2. [Ticket in classic UmpleOnline](https://try.umple.org/umpleonline/umple.php?diagramtype=GvClass&text=class%20Performance%20%7B%0A%20%20date%3B%0A%20%20title%3B%0A%7D%0Aclass%20TicketHolder%20%7B%0A%20%20name%3B%0A%7D%0AassociationClass%20Ticket%20%7B%0A%20%20*%20Performance%3B%0A%20%20*%20TicketHolder%3B%0A%20%20seatNumber%3B%0A%7D)
 3. [Enrollment in classic UmpleOnline](https://try.umple.org/umpleonline/umple.php?diagramtype=GvClass&text=class%20Student%20%7B%7D%0Aclass%20Course%20%7B%7D%0Aclass%20Extra%20%7B%7D%0A%0AassociationClass%20Enrollment%20%7B%0A%20%20*%20Student%3B%0A%20%20*%20Course%3B%0A%7D)
 4. [Filtered Enrollment](https://try.umple.org/umpleonline/umple.php?diagramtype=GvClass&text=class%20Student%20%7B%7D%0Aclass%20Course%20%7B%7D%0Aclass%20Extra%20%7B%20*%20-%3E%201%20Enrollment%3B%20%7D%0A%0AassociationClass%20Enrollment%20%7B%0A%20%20*%20Student%3B%0A%20%20*%20Course%3B%0A%7D%0Afilter%20%7B%20include%20Enrollment%2C%20Extra%3B%20%7D) as a backup.
-5. [UmpleOnline V2](https://newumpleonline.umple.org/). Skip the tour, choose **GraphViz Class Diagram** and paste this into a fresh editor.
+5. [Unicycle wheel replacement in classic UmpleOnline](https://try.umple.org/umpleonline/umple.php?diagramtype=GvClass&text=class%20Vehicle%20%7B%7D%0Aclass%20Wheel%20%7B%7D%0Aclass%20Bicycle%20%7B%20isA%20Vehicle%3B%20%7D%0Aclass%20Unicycle%20%7B%20isA%20Vehicle%3B%20%7D%0Aassociation%20%7B%200..1%20Vehicle%20--%200..*%20Wheel%3B%20%7D%0Aassociation%20%7B%200..1%20Bicycle%20vehicle%20--%200..2%20Wheel%3B%20%7D%0Aassociation%20%7B%200..1%20Unicycle%20vehicle%20--%200..1%20Wheel%3B%20%7D%0A%0Aclass%20Demo%20%7B%0A%20%20public%20static%20void%20main%28String%5B%5D%20args%29%20%7B%0A%20%20%20%20Unicycle%20bike%20%3D%20new%20Unicycle%28%29%3B%0A%20%20%20%20Wheel%20first%20%3D%20new%20Wheel%28%29%3B%0A%20%20%20%20Wheel%20spare%20%3D%20new%20Wheel%28%29%3B%0A%20%20%20%20first.setVehicle_Unicycle%28bike%29%3B%0A%20%20%20%20spare.setVehicle_Unicycle%28bike%29%3B%0A%20%20%20%20System.out.print%28%22Wheel%20count%3A%20%22%29%3B%20System.out.println%28bike.numberOfWheels%28%29%29%3B%0A%20%20%20%20System.out.print%28%22Old%20wheel%20detached%3A%20%22%29%3B%20System.out.println%28%28first.getVehicle%28%29%20%3D%3D%20null%29%29%3B%0A%20%20%20%20System.out.print%28%22Spare%20attached%3A%20%22%29%3B%20System.out.println%28%28spare.getVehicle%28%29%20%3D%3D%20bike%29%29%3B%0A%20%20%7D%0A%7D). Wait for the diagram to load. Under **Generate**, select **Java Code** and click **Execute It** once to check the output. Keep the [setter comparison](raman/2601/setter.png) ready if the service is slow.
 
-```umple
-class X {
-  // 1--*Y;
-  1--*Y; String next;
-}
-class Y {}
-```
-
-**Rehearse the V2 click first.** Click the middle of the line between X and Y. During rehearsal the public site selected the entire class. If that still happens, use the terminal comparison below. If it selects only the statement, show that directly. Click elsewhere to reset the selection.
-
-<details>
-<summary>Prepare the terminal comparison for #155 before the talk</summary>
-
-On the presentation computer, run this once with GitHub CLI and Bun. It downloads the selection function from the merged PR into a temporary directory and runs it on the same example. Leave that terminal open. During the talk, press ↑ then Enter to repeat the last command offline.
-
-```sh
-demo_dir=$(mktemp -d)
-cd "$demo_dir"
-gh api 'repos/umple/umpleonline/contents/frontend/src/components/editor/diagramSelection.ts?ref=080519d32e9db3522f31c3bc9a5052428adec7d5' -H 'Accept: application/vnd.github.raw+json' > diagramSelection.ts
-bun -e 'import {findDiagramRange} from "./diagramSelection.ts";
-const code = "class X {\n  // 1--*Y;\n  1--*Y; String next;\n}\nclass Y {}";
-const {from,to} = findDiagramRange(code,{name:"X->Y",kind:"edge"});
-console.log(code, "\n\nSelected:",code.slice(from,to).trim())'
-```
-
-Expected output ends with `Selected: 1--*Y;`. If the terminal is unavailable, open the [regression test](raman/155/regression.png) and point to the expected selection on the last line.
-
-</details>
-
-**Last setup step:** Copy `filter { include Enrollment, Extra; }` to the clipboard after preparing V2 and the terminal.
+**Last setup step:** Copy `filter { include Enrollment, Extra; }` to the clipboard.
 
 ### 0:45–0:55 · Slide 3
 
-> “I worked on how you read a relationship in a diagram, how you edit it, and how you find the code behind it. Let’s start with a concert ticket.”
+> “I worked on how you read a relationship in a diagram, how you edit it, and how Umple turns it into Java. Let’s start with a concert ticket.”
 
 ### 0:55–2:15 · Show the relationship (#2581)
 
@@ -125,26 +96,33 @@ If the model fails to load, use the [updated diagram](raman/2581/after.png).
 
 Offline fallback: [filtered diagram](raman/2596/filtered.png).
 
-### 3:35–4:35 · Find the source statement (UmpleOnline #155)
+### 3:35–4:35 · Replace a wheel on a unicycle (#2601)
 
-**3:35** Switch to V2. Point to the commented line and the real declaration directly below it.
+**3:35** Open the Unicycle tab. Point to `0..* Wheel` on Vehicle and `0..1 Wheel` on Unicycle.
 
-> “The same text appears twice. This one is a comment. The next one defines the relationship, and there’s another attribute on the same line. If I click the line between X and Y, how much text should the editor select?”
+> “A vehicle can have any number of wheels. A unicycle inherits that same collection, but it can have at most one wheel. What happens if I give it a spare?”
 
-**3:55** Click the middle of the line. Choose the cue that matches the screen.
+**3:50** Point to the two `setVehicle_Unicycle` calls. Click **Execute It** with **Java Code** selected.
 
-- **Whole class selected:** “That’s the original problem. The selection includes the entire class. Here’s the same click passed to the selection function from my merged change.” Switch to the prepared terminal and rerun the command. Point to `Selected: 1--*Y;`.
-- **Only the declaration selected:** “There’s the selection. It skips the comment and stops at the first semicolon. The attribute beside it stays outside.”
+> “I attach the first wheel, then the spare. The generator used to call a method that didn’t exist, so this example wouldn’t compile. I fixed the method names and changed how the generated code replaces a wheel.”
 
-**4:20** Point out where the selection ends.
+**4:10** Read the three lines under **Execution Output**.
 
-> “I search both classes because either one can declare the relationship. I skip comments and quoted text, then stop at the semicolon. That leaves me with just the statement I want to edit.”
+```text
+Wheel count: 1
+Old wheel detached: true
+Spare attached: true
+```
+
+> “We still have one wheel. But that count alone can’t tell us which one. The old wheel no longer points to the unicycle, and the spare does. That’s why I tested both ends of the relationship.”
+
+If execution stalls, show the [generated Java comparison](raman/2601/setter.png). Point to `existing.setVehicle(null)` detaching the old wheel, then `setVehicle(aNewVehicle)` connecting the spare.
 
 ### 4:35–4:45 · Hand off to Simon
 
 Return to the deck and advance to slide 4.
 
-> “That’s how I find and edit a relationship. Simon will show you how to get your work back if you save the wrong change.”
+> “That’s how the relationship works in the generated Java. Simon will show you how to get your work back if you save the wrong change.”
 
 ---
 
