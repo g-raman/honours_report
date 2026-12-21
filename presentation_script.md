@@ -40,7 +40,7 @@ If a demo runs long, take the time from the work log, then shorten next steps to
 **Slide 2:** Umple intro.
 
 **Speaker (suggested: same person as the welcome):**
-> "Umple is an environment and compiler that makes software engineering simpler. You can draw a model or write it as text, and Umple generates the code. Umple now also lets AI convert requirements into models, and that work is progressing to make it more comprehensive. Next, we'll each demo a few of our improvements to Umple and UmpleOnline, live."
+> "Umple turns software models into code. Software engineering students use it to see how a UML class diagram translates into Java. You can draw a model in UmpleOnline or write it as text. Umple can also use AI to turn requirements into a first draft of a model. We'll each show you a few of the improvements we made."
 
 *Go to slide 3 and switch the shared screen to the browser.*
 
@@ -179,7 +179,7 @@ If you miss the dot, switch to the preloaded filtered tab. If the site stalls, u
 
 **3:06 · Before.** Show the first error and the total at the bottom. Skip the details.
 
-> “I tried to swap a wheel on a unicycle. Umple accepted the model, but the Java it produced wouldn’t compile. You can see the four errors here.”
+> “Umple accepted this model of a unicycle, but when I compiled the Java it generated, I got these four errors.”
 
 **3:15 · Switch to the live Unicycle tab.** Point to `0..* Wheel` on Vehicle and `0..1 Wheel` on Unicycle.
 
