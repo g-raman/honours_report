@@ -76,63 +76,81 @@ Open the following tabs in order. Zoom in until the labels are easy to read and 
 
 ### 0:45–0:55 · Slide 3
 
-> “I worked on how you read a relationship in a diagram, how you edit it, and how Umple turns it into Java. Let’s start with a concert ticket.”
+> “I’ll show three of my fixes. Two are in the Graphviz class diagram, and one is in the Java compiler.”
 
-### 0:55–2:15 · Show the relationship (#2581)
+### 0:55–2:15 · #2581 · Drawing association classes
 
-**0:55 · Intro**
+**0:55 · Open the original Ticket diagram.** Point to the two solid lines from Ticket.
 
-> “My first issue was how Umple drew association classes. I changed the diagram to show when a relationship has data of its own.”
+> “The problem here is that Umple drew an association class exactly like a regular class with two separate links. If I only had this diagram, I couldn’t tell which one the author had written.”
 
-**1:05** Open the original diagram and point to `seatNumber` in Ticket.
+**1:13 · Point to the attributes.** Start with the holder’s name and the performance date. Finish on seatNumber.
 
-> “I’ve got seat 12 tonight. Someone else could have that seat tomorrow. So the seat number belongs on the ticket for this particular performance.”
+> “Think about a concert. My name belongs to me. The date belongs to the performance. But what about seat 12? I could sit somewhere else tomorrow, and someone else could have seat 12 tonight. The seat number belongs to my ticket for that particular performance.”
 
-**1:20** Trace the two solid lines in the original. Switch to the live Ticket tab. Point to `associationClass Ticket` in the editor, then follow the dashed line from Ticket to the dot.
+**1:37 · Switch to the live Ticket model.** Point to `associationClass Ticket` and the two starred declarations in the source.
 
-> “The old drawing made these look like two independent links. In the model, Ticket is an association class. That means the relationship itself carries data. I changed the parser to identify the participants, then changed how Graphviz draws them.”
+> “That’s what an association class lets us express. The relationship has its own data. Umple’s parser expanded these two declarations into separate links. I added a flag so the diagram generator could tell which links came from the association class declaration.”
 
-**1:50** Trace the solid path from TicketHolder through the dot to Performance. Pause at each star.
+**1:58 · Trace the solid path from TicketHolder to Performance, then the dashed line to Ticket.**
 
-> “One person can attend several performances, and each performance can have many ticket holders. That’s what the stars at the ends tell us. The dashed line shows where the seat number fits in. Now, what should happen if I click that dot?”
+> “Graphviz now joins the participants at this dot. The stars tell us a person can attend many performances and a performance can have many attendees. The dashed line tells us what the Ticket describes.”
 
-If the model fails to load, use the [updated diagram](raman/2581/after.png).
+If the site stalls, compare the [original drawing](raman/2581/before.png) with the [updated drawing](raman/2581/after.png).
 
-### 2:15–3:35 · Edit and filter the relationship (#2596)
+<details>
+<summary>Technical detail and questions about #2581</summary>
 
-**2:15 · Intro**
+**Why change the parser?** An association class can also have ordinary associations. For example, Ticket could have a separate link to Receipt. Counting the lines coming out of Ticket would make Receipt look like another participant. I added `isAssociationClassEnd` so the generator can distinguish the declared participants from an ordinary link.
 
-> “Once I added that dot, I had to make it work in the editor. I fixed what happens when you click it or filter out the classes it connects.”
+**What did Graphviz receive?** I emitted a small point node and routed each participating connection through it. The point is a drawing aid. The model still has the same classes, and Ticket still owns seatNumber. The exported SVG uses the same notation.
 
-**2:27** Open Enrollment. Point to Student, Course, the dot and the disconnected Extra class.
+**What did you test?** I checked named roles, a relationship where the same class appears twice in different roles, and a relationship with three participants. I also tested an ordinary association declared before the participants, so the drawing doesn’t depend on declaration order.
 
-> “Imagine Extra is a lab kit. If I give it to the student, how do I know which course it’s for? I need to link it to their enrollment.”
+</details>
 
-**2:40** Right-click the **Extra** class name, choose **Add Association**, then click the **small dot** between Student and Course. Pause while the diagram redraws. Point to `* -> 1 Enrollment;` inside Extra.
+### 2:15–3:35 · #2596 · Editing and filtering Enrollment
 
-> “The dot only exists in the drawing. I changed the editor to look up the class behind it. You can see the new line here in Extra. It points to Enrollment.”
+**2:15 · Open the unfiltered Enrollment example.** Point to the isolated Extra box, then Student, Course and Enrollment.
 
-**3:05** On a new line after the final closing brace, paste `filter { include Enrollment, Extra; }`. If the click missed or time is short, switch directly to the filtered tab.
+> “In this model, Enrollment records one student taking one course. Imagine Extra is a lab kit issued for that course. I wanted to connect the kit to the enrollment, but clicking the dot didn’t tell the editor which class to use.”
 
-> “Now I’ll hide Student and Course. Watch the middle of the diagram. The junction and dashed line disappear because both participants are hidden. The link I just added stays visible because Extra and Enrollment are still here.”
+**2:38 · Right-click the name Extra, choose Add Association, then click the small dot between Student and Course.** Wait for the editor to update.
 
-Offline fallback: [filtered diagram](raman/2596/filtered.png).
+> “The editor needs a class name to write the new line of code. The dot has its own name inside Graphviz, but there’s no class with that name in the source. I changed the click handler to look up the class the dot represents.”
 
-### 3:35–4:35 · Replace a wheel on a unicycle (#2601)
+**3:00 · Point to `* -> 1 Enrollment;` inside Extra.**
 
-**3:35 · Intro** Open the Unicycle tab.
+> “You can see the result inside Extra. Each kit points to one enrollment, and one enrollment can have several kits. The editor picked Enrollment even though I clicked the dot.”
 
-> “My last fix was in the Java generator. Limiting a vehicle to one wheel produced Java that wouldn’t compile.”
+**3:15 · Paste `filter { include Enrollment, Extra; }` on a new line outside the classes.** Let the diagram redraw.
 
-**3:44** Point to `0..* Wheel` on Vehicle and `0..1 Wheel` on Unicycle.
+> “This filter keeps just those two classes. The old drawing left a dot and a dashed line pointing to nothing. I made the generator check which participants are still visible. The dot disappears, and the link I added stays.”
 
-> “A unicycle can have at most one wheel. What happens if I give it a spare?”
+If you miss the dot, switch to the preloaded filtered tab. If the site stalls, use the [filtered diagram](raman/2596/filtered.png). To repeat the edit, reopen the original Enrollment link in a fresh tab.
 
-**3:50** Point to the two `setVehicle_Unicycle` calls. Click **Execute It** with **Java Code** selected.
+<details>
+<summary>Technical detail and questions about #2596</summary>
 
-> “I attach the first wheel, then the spare. The unicycle still stores wheels in a collection it inherits from Vehicle. I fixed the generator to use that collection’s methods and detach the old wheel.”
+**Why does the direct link survive?** The filter removes Student and Course before Graphviz runs. I check whether any participating association remains on Enrollment. Extra is still connected, but that ordinary association doesn’t count as a participant. If even one participant remains visible, I keep the junction.
 
-**4:10** Read the three lines under **Execution Output**.
+**What else did the click handler need?** Add Association temporarily listens for a click on every candidate node. Once I pick a target, I remove the same listener from all of them. That prevents a later click from repeating the previous edit. The browser test checks that the operation saves once.
+
+**Where do the labels go?** I reserved space along the connecting lines for long role names. The multiplicities stay at the participant ends. Moving the numbers to the dot would make it harder to tell which end each number describes.
+
+</details>
+
+### 3:35–4:35 · #2601 · Replacing a wheel in generated Java
+
+**3:35 · Open Unicycle.** Point to `0..* Wheel` on Vehicle and `0..1 Wheel` on Unicycle.
+
+> “This model was valid Umple, but the Java it generated wouldn’t compile. A vehicle can have any number of wheels. A unicycle limits that to one, but it still inherits the collection that Vehicle uses to store wheels.”
+
+**3:54 · Point to the two `setVehicle_Unicycle` calls.** Select **Java Code** and click **Execute It**.
+
+> “The generator assumed that one wheel meant a singular method name. It tried to call getWheel with no arguments. The inherited collection method is getWheels, plural. I changed the generator to look up the inherited name.”
+
+**4:13 · Point to each line under Execution Output.**
 
 ```text
 Wheel count: 1
@@ -140,15 +158,52 @@ Old wheel detached: true
 Spare attached: true
 ```
 
-> “We still have one wheel. But that count alone can’t tell us which one. The old wheel no longer points to the unicycle, and the spare does. That’s why I tested both ends of the relationship.”
+> “Here I’ve fitted one wheel and then replaced it with a spare. A count of one would also pass if the swap did nothing. So I checked the wheels themselves. The old wheel no longer points to the unicycle, and the spare does.”
 
-If execution stalls, show the [generated Java comparison](raman/2601/setter.png). Point to `existing.setVehicle(null)` detaching the old wheel, then `setVehicle(aNewVehicle)` connecting the spare.
+If execution stalls, show the [generated setter comparison](raman/2601/setter.png). Point to `existing.setVehicle(null)` detaching the old wheel and `setVehicle(aNewVehicle)` assigning its replacement.
+
+<details>
+<summary>Technical detail and questions about #2601</summary>
+
+**Why didn’t changing the method names finish the fix?** It got the Java to compile. At runtime, the generated setter also had to update the references on both objects. I reused the existing association setters so the wheel and vehicle agree about the replacement.
+
+**Why copy the collection?** Detaching a wheel changes the vehicle’s collection. The generated loop goes through a copy so it can safely detach the previous wheel. It skips the wheel being assigned, which matters if the same assignment happens twice.
+
+**What does zero mean in 0..1?** The unicycle can temporarily have no wheel. After clearing the association, the optional getter should return `null`. Deleting the vehicle also needs to clear its inherited collection.
+
+**How far does the fix go?** I added three runtime tests covering default and explicit role names, repeat assignment, replacement, moving a wheel between vehicles, clearing and deletion. The tests have timeouts to catch a deletion loop. This covers the reported Vehicle, Bicycle and Unicycle cases. Other combinations of association limits in issue #2212 still need separate checks.
+
+</details>
 
 ### 4:35–4:45 · Hand off to Simon
 
 Return to the deck and advance to slide 4.
 
-> “That’s how the relationship works in the generated Java. Simon will show you how to get your work back if you save the wrong change.”
+> “That covers my three demos. Simon will show you version history and the class deletion fix.”
+
+### Other contributions for Q&A
+
+<details>
+<summary>UmpleOnline #155 · Selecting the source of an association</summary>
+
+> “In the V2 editor, clicking a line between two classes could select the entire class. I changed the lookup so it finds the statement that created that line. That’s useful when the class contains dozens of attributes and methods.”
+
+**Example.** In `class X { 1--*Y; String next; }`, the selection should stop after `1--*Y;`. The declaration can be inside either class, so I search both endpoints. I skip comments and quoted strings, which can contain text that looks like an association. I also tested inheritance statements and different spacing around the arrow.
+
+**Evidence.** Show the [regression test](raman/155/regression.png). During rehearsal the public V2 build still highlighted the whole class. The merged selection function returned the expected statement for this example.
+
+</details>
+
+<details>
+<summary>UmpleOnline #144 · Reopening older projects and shared links</summary>
+
+> “Opening an older project in V2 meant finding more than the main file. A model could have several tabs and a saved diagram layout. I wrote an importer to bring those back together.”
+
+**Which model opens?** If I worked on one model yesterday and follow a classmate’s link today, I expect to see their model. I gave an explicit link priority over the previous browser session. The editor can open a saved model, an example, inline source, or a public source file. Editing keeps the original URL until I share my changes and get a saved-model link.
+
+**How did you check it?** The [browser test](raman/144/regression.png) opens a legacy model and switches to the companion tab to check its contents. A reviewer also edited an imported project, reopened it and generated Java. One limitation is that loading a remote file doesn’t automatically fetch its relative `use` dependencies.
+
+</details>
 
 ---
 
