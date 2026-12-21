@@ -79,25 +79,25 @@ Open the following tabs in order. Zoom in until the labels are easy to read and 
 
 > “I’ll show three of my fixes. Two are in the Graphviz class diagram, and one is in the Java compiler.”
 
-### 0:55–2:15 · #2581 · Drawing association classes
+### 0:55–2:00 · #2581 · Drawing association classes
 
 **0:55 · Open the original Ticket diagram.** Point to the two solid lines from Ticket.
 
 > “Looking at this diagram, there’s no way to tell whether Ticket is an association class or just a regular class with two separate relationships.”
 
-**1:08 · Point to the attributes.** Start with the holder’s name and the performance date. Finish on seatNumber.
+**1:06 · Point to the attributes.** Start with the holder’s name and the performance date. Finish on seatNumber.
 
 > “Think about a concert. My name belongs to me. The date belongs to the performance. But what about seat 12? I could sit somewhere else tomorrow, and someone else could have seat 12 tonight. The seat number belongs to my ticket for that particular performance.”
 
-**1:28 · Switch to the live Ticket model.** Point to `associationClass Ticket` and the two starred declarations in the source.
+**1:22 · Switch to the live Ticket model.** Point to `associationClass Ticket` and the two starred declarations in the source.
 
 > “That’s what an association class lets us express. Here, the two starred lines tell us who’s involved in the relationship.”
 
-**1:41 · Trace the solid path from TicketHolder to Performance, then the dashed line to Ticket.**
+**1:33 · Trace the solid path from TicketHolder to Performance, then the dashed line to Ticket.**
 
 > “The stars show a many-to-many relationship. The dashed line connects Ticket to the dot between the holder and the performance.”
 
-**1:50 · Point back to Ticket.**
+**1:40 · Point back to Ticket.**
 
 > “Now imagine Ticket also links to a receipt. If I just followed every line coming out of Ticket, I’d include the receipt too. So I changed the parser to mark which classes actually take part in the association.”
 
@@ -114,17 +114,17 @@ If the site stalls, compare the [original drawing](raman/2581/before.png) with t
 
 </details>
 
-**2:09 · Switch to Enrollment.**
+**1:56 · Switch to Enrollment.**
 
 > “That’s how Umple draws the relationship. My next fix was about editing it directly in the diagram.”
 
-### 2:15–3:35 · #2596 · Editing and filtering Enrollment
+### 2:00–3:06 · #2596 · Editing and filtering Enrollment
 
-**2:15 · Show the unfiltered model.** Point to the isolated Extra box, then Student, Course and Enrollment.
+**2:00 · Show the unfiltered model.** Point to the isolated Extra box, then Student, Course and Enrollment.
 
 > “Here, Enrollment connects a student to a course. Say we issue a lab kit to that student for this course. That’s the box labeled Extra. I want to link it to Enrollment, but the editor used to lose track of which class the dot represented.”
 
-**2:33 · Add the association.**
+**2:15 · Add the association.**
 
 1. Right-click **Extra** in the diagram.
 2. Choose **Add Association** from the context menu.
@@ -134,7 +134,7 @@ Clicking the dashed line can highlight the Enrollment source. If `class Extra {}
 
 > “The editor needs a class name to write the new line of code. The dot has its own name inside Graphviz, but there’s no class with that name in the source. I changed the click handler to look up the class the dot represents.”
 
-**2:51 · Show the code Umple added inside Extra.**
+**2:30 · Show the code Umple added inside Extra.**
 
 ```umple
 class Extra {
@@ -144,7 +144,7 @@ class Extra {
 
 > “You can see the result inside Extra. Each kit points to one enrollment, and one enrollment can have several kits. The editor picked Enrollment even though I clicked the dot.”
 
-**3:03 · Filter the diagram.** Paste this on a new line after the last closing brace.
+**2:40 · Filter the diagram.** Paste this on a new line after the last closing brace.
 
 ```umple
 filter { include Enrollment, Extra; }
@@ -154,7 +154,7 @@ Wait for the diagram to redraw. Point to the remaining link between **Extra** an
 
 > “The filter hides Student and Course. The editor used to leave a dangling dot. Now it checks for visible participants, so the dot disappears and my new link stays.”
 
-**3:16 · Delete just the filter line and let the diagram redraw.**
+**2:50 · Delete just the filter line and let the diagram redraw.**
 
 > “Student and Course are back, and the link I added is still there. The filter only changes what we see.”
 
@@ -171,25 +171,25 @@ If you miss the dot, switch to the preloaded filtered tab. If the site stalls, u
 
 </details>
 
-**3:29 · Switch to the [original compiler output](raman/2601/before.txt).**
+**3:01 · Switch to the [original compiler output](raman/2601/before.txt).**
 
 > “For my last demo, I’ll show you a bug in the Java generator.”
 
-### 3:35–4:35 · #2601 · Replacing a wheel in generated Java
+### 3:06–3:55 · #2601 · Replacing a wheel in generated Java
 
-**3:35 · Before.** Show the first error and the total at the bottom. Skip the details.
+**3:06 · Before.** Show the first error and the total at the bottom. Skip the details.
 
 > “I tried to swap a wheel on a unicycle. Umple accepted the model, but the Java it produced wouldn’t compile. You can see the four errors here.”
 
-**3:46 · Switch to the live Unicycle tab.** Point to `0..* Wheel` on Vehicle and `0..1 Wheel` on Unicycle.
+**3:15 · Switch to the live Unicycle tab.** Point to `0..* Wheel` on Vehicle and `0..1 Wheel` on Unicycle.
 
 > “A unicycle can only have one wheel, but it still stores its wheels in a list like any other vehicle. The generator treated that list as a single wheel. I fixed it to work with the list.”
 
-**4:00 · After.** Select **Java Code** and click **Execute It**.
+**3:26 · After.** Select **Java Code** and click **Execute It**.
 
 > “I’ll run the same model again. It puts on the first wheel, then swaps in the spare.”
 
-**4:07 · Point to each line under Execution Output.**
+**3:32 · Point to each line under Execution Output.**
 
 ```text
 Wheel count: 1
@@ -199,7 +199,7 @@ Spare attached: true
 
 > “There’s still one wheel. How do we know it’s the spare? The last two lines confirm the old wheel came off and the spare went on.”
 
-**4:17 · Leave the output on screen.**
+**3:40 · Leave the output on screen.**
 
 > “I also wrote automated tests for moving a wheel between vehicles, removing it entirely, and deleting the vehicle. For example, if I move a wheel to another vehicle, the first one should no longer list it. These tests catch that kind of mistake.”
 
@@ -218,9 +218,19 @@ If execution stalls, show the [code comparison](raman/2601/setter.png). Explain 
 
 </details>
 
+### 3:55–4:35 · What I learned
+
+Return to slide 3.
+
+> “One thing I learned from working on Umple was how closely the pieces fit together. I started with a diagram that looked wrong and ended up changing how the parser reads the model.”
+
+> “I also learned why it’s worth running the Java that Umple generates. It can compile perfectly and still leave the old wheel attached.”
+
+> “On a project where people already rely on the generated code, I wanted those checks to run again every time someone changed the generator.”
+
 ### 4:35–4:45 · Hand off to Simon
 
-Return to the deck and advance to slide 4.
+Advance to slide 4.
 
 > “That covers my three demos. Simon will show you version history and the class deletion fix.”
 
