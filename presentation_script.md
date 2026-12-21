@@ -16,11 +16,11 @@
 | 2 | Umple intro | Slide 2: What is Umple | 0:15–0:45 | 0:30 | 0:45 |
 | 3 | Live demos: Raman (#2581, #2596, #2601) | Slide 3: Raman, Live demo | 0:45–4:45 | 4:00 | 4:45 |
 | 4 | Live demos: Simon (#2547, #2608) | Slide 4: Simon, Live demo | 4:45–7:45 | 3:00 | 7:45 |
-| 5 | Live demos: Aryan (#2583, #2560) | Slide 5: Aryan, Live demo | 7:45–10:35 | 2:50 | 10:35 |
-| 6 | Our pull requests (work log, live) | Slide 6: Our pull requests | 10:35–11:00 | 0:25 | 11:00 |
-| 7 | Next steps | Slide 7: What we would do next | 11:00–11:30 | 0:30 | 11:30 |
-| 8 | Closing | Slide 8: Questions? | 11:30–11:40 | 0:10 | 11:40 |
-| 9 | Questions | Slide 8: Questions? | 11:40–13:40 | 2:00 | 13:40 |
+| 5 | Screenshots: Aryan (#2583, #2560) | Slides 5–7: Aryan, Demo | 7:45–10:35 | 2:50 | 10:35 |
+| 6 | Our pull requests (work log, live) | Slide 8: Our pull requests | 10:35–11:00 | 0:25 | 11:00 |
+| 7 | Next steps | Slide 9: What we would do next | 11:00–11:30 | 0:30 | 11:30 |
+| 8 | Closing | Slide 10: Questions? | 11:30–11:40 | 0:10 | 11:40 |
+| 9 | Questions | Slide 10: Questions? | 11:40–13:40 | 2:00 | 13:40 |
 
 If a demo runs long, take the time from the work log, then shorten next steps to the new UmpleOnline theme. Aim to be on the Questions? slide by 13:00 at the latest.
 
@@ -233,7 +233,7 @@ Return to the deck and advance to slide 4.
 
 **Slide 4:** Live demo, Simon.
 
-**Before presenting:** Open the [#2547 demo model](https://try.umple.org/umpleonline/umple.php?diagramtype=GvClass&text=class%20Student%20%7B%0A%20%20name%3B%0A%20%20Integer%20studentNumber%3B%0A%20%20%2A%20--%20%2A%20Course%3B%0A%7D%0A%0Aclass%20Course%20%7B%0A%20%20title%3B%0A%20%20Integer%20credits%3B%0A%7D%0A%0Aclass%20Professor%20%7B%0A%20%20name%3B%0A%20%20office%3B%0A%20%201%20--%20%2A%20Course%3B%0A%7D%0A) in its own tab and don’t reload it, because reloading a `text=` link starts a new model. The server backs up the model as it was first loaded, with Professor, and that backup appears as Version 0. For a fuller list, make five small edits at least two minutes before presenting, then one more, so an automatic backup also appears. Open the [old deletion result](simon/2608/before.png) and a fresh [OhHellWhist example](https://try.umple.org/umpleonline/umple.php?example=OhHellWhist&diagramtype=GvClass) in separate tabs. Keep Aryan’s examples open separately.
+**Before presenting:** Open the [#2547 demo model](https://try.umple.org/umpleonline/umple.php?diagramtype=GvClass&text=class%20Student%20%7B%0A%20%20name%3B%0A%20%20Integer%20studentNumber%3B%0A%20%20%2A%20--%20%2A%20Course%3B%0A%7D%0A%0Aclass%20Course%20%7B%0A%20%20title%3B%0A%20%20Integer%20credits%3B%0A%7D%0A%0Aclass%20Professor%20%7B%0A%20%20name%3B%0A%20%20office%3B%0A%20%201%20--%20%2A%20Course%3B%0A%7D%0A) in its own tab and don’t reload it, because reloading a `text=` link starts a new model. The server backs up the model as it was first loaded, with Professor, and that backup appears as Version 0. For a fuller list, make five small edits at least two minutes before presenting, then one more, so an automatic backup also appears. Open the [old deletion result](simon/2608/before.png) and a fresh [OhHellWhist example](https://try.umple.org/umpleonline/umple.php?example=OhHellWhist&diagramtype=GvClass) in separate tabs.
 
 ### 4:45–6:35 · Restore an earlier version (#2547)
 
@@ -334,47 +334,15 @@ Return to slide 5.
 
 ---
 
-## 5. Aryan: live demos, 7:45–10:35 (2:50)
+## 5. Aryan: screenshots, 7:45–10:35 (2:50)
 
-<details>
-<summary>Issue summaries for Aryan</summary>
-
-- [Issue #2216](https://github.com/umple/umple/issues/2216) · [PR #2583](https://github.com/umple/umple/pull/2583) · Read-only diagrams still let users edit and drag classes. I disabled those actions while keeping the options to focus on a class or hide it.
-- [Issue #1042](https://github.com/umple/umple/issues/1042) · [PR #2560](https://github.com/umple/umple/pull/2560) · Class diagrams omitted enumeration values. I added a box for each enumeration and included its owner in the identifier so classes can reuse the same name.
-
-**Other contributions for Q&A**
-
-- [Issue #1650](https://github.com/umple/umple/issues/1650) · [PR #2582](https://github.com/umple/umple/pull/2582) · Search engines could index temporary model links. I added noindex to those pages while keeping examples and saved bookmarks eligible for indexing.
-- [Issue #2218](https://github.com/umple/umple/issues/2218) · [PR #2562](https://github.com/umple/umple/pull/2562) · W7002 linked to a placeholder. I wrote two runnable examples showing why a remote Supplier needs access to Product and how making Product distributable clears the warning.
-- [Issue #2540](https://github.com/umple/umple/issues/2540) · [PR #2550](https://github.com/umple/umple/pull/2550) · The manual left out two ways to import models. I documented the three built-in pattern libraries and showed how to load a remote .ump file over HTTPS.
-- [Issue #2531](https://github.com/umple/umple/issues/2531) · [PR #2559](https://github.com/umple/umple/pull/2559) · PHP still ran inside commented-out menus and logged three missing-file warnings per visit. I removed the obsolete code and kept the visible menu intact.
-
-</details>
-
-**Slide 5:** Live demo, Aryan.
-
-**Speaker: Aryan.** Start with a short summary while the slide is still up (about 0:20):
-> "My changes make UmpleOnline's diagrams safer to share and more complete. Read-only diagrams no longer offer editing menus, and enumerations now appear on class diagrams. Let me show you."
-
-Then take about 0:10 to switch screens:
-
-**#2583, hiding editing menus in read-only Graphviz diagrams** (about 1:00)
-- [Placeholder] Open OhHellWhist in read-only mode (`?example=OhHellWhist&readOnly&diagramtype=GvClass`) and right-click Card. Only *Focus on this class* and *Do not show this class* appear.
-- [Placeholder] Open the editable OhHellWhist and right-click Card to show all the editing actions.
-- Say: *"Someone viewing a shared model can explore it but can't change it by accident."*
-
-**#2560, drawing enumeration boxes on class diagrams** (about 1:10)
-- [Placeholder] Load a model with Student, Course, a model-level `Status` enum and a class-level `Level` enum, in the Graphviz class diagram view.
-- [Placeholder] Point out the new UML-style boxes with the `«enum»` stereotype and their literal values, beside Student and Course. Fallback: `aryan/2560/comparison.png` or `aryan/2560/umpleonline.png`.
-- Say: *"Enums used to be missing from the class diagram. Now the allowed values sit right beside the classes."*
-
-*About 0:10: return to the deck and go to slide 6.*
+Aryan’s part is in [presentation_script_aryan.md](presentation_script_aryan.md).
 
 ---
 
 ## 6. Our pull requests: 10:35–11:00 (0:25)
 
-**Slide 6:** Work log, Our pull requests.
+**Slide 8:** Work log, Our pull requests.
 
 **Speaker (suggested: Aryan):**
 > "Here's the Umple work log, filtered to our pull requests. [Switch to the spreadsheet, already filtered to the three of us, and scroll briefly.] Together these changes make Umple's diagrams clearer, its editing safer and its users' work easier to recover."
@@ -385,7 +353,7 @@ Then take about 0:10 to switch screens:
 
 ## 7. Next steps: 11:00–11:30 (0:30)
 
-**Slide 7:** What we would do next, four themes ending on the new UmpleOnline.
+**Slide 9:** What we would do next, four themes ending on the new UmpleOnline.
 
 **Speaker (suggested: Simon):**
 > "Here's where we'd take Umple next. First, editing directly on the diagram, with the text always kept in sync. Second, making sure generated code behaves correctly in the edge cases, not just that it compiles. Third, bringing Umple into the tools people already use: editors, AI assistants, and requirements as a full feature. And above all, the new UmpleOnline. It's the modern rewrite, and it needs to reach full parity with the classic site so it can replace it, including features like version history and running generated code."
@@ -396,7 +364,7 @@ Then take about 0:10 to switch screens:
 
 ## 8. Closing: 11:30–11:40 (0:10)
 
-**Slide 8:** Questions?
+**Slide 10:** Questions?
 
 **Speaker (suggested: Aryan):**
 > "Thanks for listening. We're happy to take questions."
