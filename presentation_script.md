@@ -15,7 +15,7 @@
 | 1 | Title and welcome | Slide 1: Improving Umple | 0:00–0:15 | 0:15 | 0:15 |
 | 2 | Umple intro | Slide 2: What is Umple | 0:15–0:45 | 0:30 | 0:45 |
 | 3 | Live demos: Raman (#2581, #2596, #2601) | Slide 3: Raman, Live demo | 0:45–4:45 | 4:00 | 4:45 |
-| 4 | Live demo: Simon (#2547) | Slide 4: Simon, Live demo | 4:45–7:45 | 3:00 | 7:45 |
+| 4 | Live demos: Simon (#2547, #2608) | Slide 4: Simon, Live demo | 4:45–7:45 | 3:00 | 7:45 |
 | 5 | Live demos: Aryan (#2583, #2560) | Slide 5: Aryan, Live demo | 7:45–10:35 | 2:50 | 10:35 |
 | 6 | Our pull requests (work log, live) | Slide 6: Our pull requests | 10:35–11:00 | 0:25 | 11:00 |
 | 7 | Next steps | Slide 7: What we would do next | 11:00–11:30 | 0:30 | 11:30 |
@@ -152,16 +152,16 @@ Return to the deck and advance to slide 4.
 
 ---
 
-## 4. Simon: live demo, 4:45–7:45 (3:00)
+## 4. Simon: live demos, 4:45–7:45 (3:00)
 
 <details>
 <summary>Issue summaries for Simon</summary>
 
 - [Issue #1923](https://github.com/umple/umple/issues/1923) · [PR #2547](https://github.com/umple/umple/pull/2547) · Saving a mistake could overwrite the only server copy. I added version history so users can preview an earlier model, restore it and undo the restore.
+- [Issue #2605](https://github.com/umple/umple/issues/2605) · [PR #2608](https://github.com/umple/umple/pull/2608) · Deleting Card also broke classes that inherited from CardSet. I changed deletion to match complete names so those subclasses keep their parent.
 
 **Other contributions for Q&A**
 
-- [Issue #2605](https://github.com/umple/umple/issues/2605) · [PR #2608](https://github.com/umple/umple/pull/2608) · Deleting Card also broke classes that inherited from CardSet. I changed deletion to match complete names so those subclasses keep their parent.
 - [Issue #2549](https://github.com/umple/umple/issues/2549) · [PR #2551](https://github.com/umple/umple/pull/2551) · A bare filename could send several users’ builds to one folder. I made the compiler reject that input and give clients a fresh directory when they omit the filename.
 - [Issue #2218](https://github.com/umple/umple/issues/2218) · [PR #2530](https://github.com/umple/umple/pull/2530) · Five manual links led to missing pages. I updated six compiler messages to point to a working placeholder while the documentation was being written.
 - [Issue #2356](https://github.com/umple/umple/issues/2356) · [PR #2610](https://github.com/umple/umple/pull/2610) · One 7,817-line file handled most editor actions. I split it into 22 feature files, preserved line history and added a test for script load order.
@@ -170,20 +170,43 @@ Return to the deck and advance to slide 4.
 
 **Slide 4:** Live demo, Simon.
 
-**Speaker: Simon.** Start with a short summary while the slide is still up (about 0:20):
-> "My main change was version history in UmpleOnline. If you delete part of a model by mistake, or overwrite it from another tab, you can now preview an earlier version, restore it, and undo the restore. Let me show you."
+**Before presenting:** Prepare a saved model with an earlier version containing Professor. Open the [old deletion result](simon/2608/before.png) and a fresh [OhHellWhist example](https://try.umple.org/umpleonline/umple.php?example=OhHellWhist&diagramtype=GvClass) in separate tabs. Keep Aryan’s examples open separately.
 
-Then take about 0:10 to switch screens:
+### 4:45–6:35 · Restore an earlier version (#2547)
 
-**#2547, restoring earlier versions of a model in UmpleOnline** (about 2:20)
-- [Placeholder] Before presenting, prepare a saved UmpleOnline model that already has version history, including a version that contains a class such as Professor. Backups are kept only after at least five changes and two minutes, so this has to be set up in advance.
-- [Placeholder] Delete Professor from the model and save.
-- [Placeholder] Open Save & Load, choose **Restore Earlier Version**, and preview an earlier version that still contains Professor (`simon/2547/dialog.png`).
-- [Placeholder] Restore it and point out that Professor is back and the top bar offers **Undo restore** (`simon/2547/restored.png`).
-- [Placeholder] If time allows, mention that a browser tab showing an out-of-date model asks whether to load the latest version (`simon/2547/conflict.png`).
-- Say: *"Before, the server kept only the latest copy of a model. Now work deleted by mistake, or overwritten from another tab, can be brought back."*
+**4:45 · Intro**
 
-*About 0:10: return to the deck, go to slide 5, and hand the computer to Aryan.*
+> “I added version history to UmpleOnline. If I delete part of a model by mistake and save it, I can now go back and recover my work.”
+
+**5:05** Open the prepared model, delete Professor and save. Open **Save & Load → Restore Earlier Version**.
+
+**5:35** Preview a [backup containing Professor](simon/2547/dialog.png). Compare it with the current source, restore it and point to [Undo restore](simon/2547/restored.png).
+
+> “I can check that Professor is in this version before I restore it. If I pick the wrong backup, I can undo the restore too.”
+
+**6:10** If time allows, show the [prompt in an older tab](simon/2547/conflict.png). Explain that the editor offers to load changes saved in another tab.
+
+### 6:35–7:35 · Delete Card and keep CardSet (#2608)
+
+**6:35 · Intro** Show the [old result](simon/2608/before.png) and point to `et;` in the source.
+
+> “My second fix was about what happens when you delete a class. Deleting Card also broke two classes that inherited from CardSet. I changed the editor to match the full class name.”
+
+**6:50** Switch to OhHellWhist. Point to the two lines connecting Trick and NotDealtCardSet to CardSet.
+
+> “Watch these two lines. Both classes inherit from CardSet. What should happen to them when I delete Card?”
+
+**7:05** Right-click **Card**, choose **Delete Class** and let the diagram redraw. Point to both `isA CardSet;` statements.
+
+> “Both lines are still there. Before the fix, the editor removed part of that inheritance statement and left just these two letters, ‘et’. Umple treated them as a new attribute. My regression test repeats this deletion through the same menu.”
+
+Offline fallback: compare the [original](simon/2608/before.png) and [corrected](simon/2608/after.png) diagrams.
+
+### 7:35–7:45 · Hand off to Aryan
+
+Return to slide 5.
+
+> “That’s what happens when I’m allowed to edit the model. Aryan will show you what that menu looks like in read-only mode.”
 
 ---
 
