@@ -94,7 +94,7 @@ Open the following tabs in order. Zoom in until the labels are easy to read and 
 
 **1:58 · Trace the solid path from TicketHolder to Performance, then the dashed line to Ticket.**
 
-> “Graphviz now joins the participants at this dot. The stars tell us a person can attend many performances and a performance can have many attendees. The dashed line tells us what the Ticket describes.”
+> “The stars show a many-to-many relationship. The dashed line connects Ticket to the dot between the holder and the performance.”
 
 If the site stalls, compare the [original drawing](raman/2581/before.png) with the [updated drawing](raman/2581/after.png).
 
@@ -109,9 +109,13 @@ If the site stalls, compare the [original drawing](raman/2581/before.png) with t
 
 </details>
 
+**2:09 · Switch to Enrollment.**
+
+> “That dot makes the diagram easier to read. What happens when I click it?”
+
 ### 2:15–3:35 · #2596 · Editing and filtering Enrollment
 
-**2:15 · Open the unfiltered Enrollment example.** Point to the isolated Extra box, then Student, Course and Enrollment.
+**2:15 · Show the unfiltered model.** Point to the isolated Extra box, then Student, Course and Enrollment.
 
 > “In this model, Enrollment records one student taking one course. Imagine Extra is a lab kit issued for that course. I wanted to connect the kit to the enrollment, but clicking the dot didn’t tell the editor which class to use.”
 
@@ -125,7 +129,7 @@ If the site stalls, compare the [original drawing](raman/2581/before.png) with t
 
 **3:15 · Paste `filter { include Enrollment, Extra; }` on a new line outside the classes.** Let the diagram redraw.
 
-> “This filter keeps just those two classes. The old drawing left a dot and a dashed line pointing to nothing. I made the generator check which participants are still visible. The dot disappears, and the link I added stays.”
+> “The filter hides Student and Course. The editor used to leave a dangling dot. Now it checks for visible participants, so the dot disappears and my new link stays.”
 
 If you miss the dot, switch to the preloaded filtered tab. If the site stalls, use the [filtered diagram](raman/2596/filtered.png). To repeat the edit, reopen the original Enrollment link in a fresh tab.
 
@@ -140,9 +144,13 @@ If you miss the dot, switch to the preloaded filtered tab. If the site stalls, u
 
 </details>
 
+**3:29 · Switch to Unicycle.**
+
+> “For my last demo, I’ll switch to a bug in the Java generator.”
+
 ### 3:35–4:35 · #2601 · Replacing a wheel in generated Java
 
-**3:35 · Open Unicycle.** Point to `0..* Wheel` on Vehicle and `0..1 Wheel` on Unicycle.
+**3:35 · Show the model.** Point to `0..* Wheel` on Vehicle and `0..1 Wheel` on Unicycle.
 
 > “This model was valid Umple, but the Java it generated wouldn’t compile. A vehicle can have any number of wheels. A unicycle limits that to one, but it still inherits the collection that Vehicle uses to store wheels.”
 
