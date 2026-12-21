@@ -83,7 +83,7 @@ Open the following tabs in order. Zoom in until the labels are easy to read and 
 
 **0:55 · Open the original Ticket diagram.** Point to the two solid lines from Ticket.
 
-> “The problem here is that Umple drew an association class exactly like a regular class with two separate links. If I only had this diagram, I couldn’t tell which one the author had written.”
+> “Looking at this diagram, there’s no way to tell whether Ticket is an association class or just a regular class with two separate relationships.”
 
 **1:13 · Point to the attributes.** Start with the holder’s name and the performance date. Finish on seatNumber.
 
