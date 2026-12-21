@@ -225,21 +225,68 @@ Return to the deck and advance to slide 4.
 
 **Slide 4:** Live demo, Simon.
 
-**Before presenting:** Prepare a saved model with an earlier version containing Professor. Open the [old deletion result](simon/2608/before.png) and a fresh [OhHellWhist example](https://try.umple.org/umpleonline/umple.php?example=OhHellWhist&diagramtype=GvClass) in separate tabs. Keep Aryan’s examples open separately.
+**Before presenting:** Open the [#2547 demo model](https://try.umple.org/umpleonline/umple.php?diagramtype=GvClass&text=class%20Student%20%7B%0A%20%20name%3B%0A%20%20Integer%20studentNumber%3B%0A%20%20%2A%20--%20%2A%20Course%3B%0A%7D%0A%0Aclass%20Course%20%7B%0A%20%20title%3B%0A%20%20Integer%20credits%3B%0A%7D%0A%0Aclass%20Professor%20%7B%0A%20%20name%3B%0A%20%20office%3B%0A%20%201%20--%20%2A%20Course%3B%0A%7D%0A) in its own tab and don’t reload it, because reloading a `text=` link starts a new model. The server backs up the model as it was first loaded, with Professor, and that backup appears as Version 0. For a fuller list, make five small edits at least two minutes before presenting, then one more, so an automatic backup also appears. Open the [old deletion result](simon/2608/before.png) and a fresh [OhHellWhist example](https://try.umple.org/umpleonline/umple.php?example=OhHellWhist&diagramtype=GvClass) in separate tabs. Keep Aryan’s examples open separately.
 
 ### 4:45–6:35 · Restore an earlier version (#2547)
 
+> **Pacing.** This segment is dense. Talk while you click, and skip the line marked *(optional)* if you’re behind. The technical notes below cover the rest for questions.
+
 **4:45 · Intro**
 
-> “I added version history to UmpleOnline. If I delete part of a model by mistake and save it, I can now go back and recover my work.”
+> “My main feature is version history for UmpleOnline. Before it, the server kept just one copy of each model, so one bad save, or another browser tab saving over your work, lost it for good. Now the server keeps a history you can preview, restore and undo.”
 
-**5:05** Open the prepared model, delete Professor and save. Open **Save & Load → Restore Earlier Version**.
+**5:05** Switch to the demo model. Delete the Professor class and wait a moment for it to save.
 
-**5:35** Preview a [backup containing Professor](simon/2547/dialog.png). Compare it with the current source, restore it and point to [Undo restore](simon/2547/restored.png).
+> “While that saves, here’s what happens on the server. The editor saves about a second and a half after I stop typing. Each save that really changes the text, and each tab rename or deletion, goes through one PHP class, VersionHistory, and gets the next version number. That number is kept in the name of a marker file next to the model.”
 
-> “I can check that Professor is in this version before I restore it. If I pick the wrong backup, I can undo the restore too.”
+**5:30** Open **Save & Load → Restore Earlier Version**. Point to the version numbers and times in the list.
 
-**6:10** If time allows, show the [prompt in an older tab](simon/2547/conflict.png). Explain that the editor offers to load changes saved in another tab.
+> “Not every version becomes a backup, or we’d fill the disk. A backup is a full copy of the model’s files, and the server makes one only after at least five changes and at least two minutes since the last backup. Both must hold, and a change means a saved edit, not a keystroke. It also backs up before the first change, before any restore, and before an out-of-date tab overwrites newer work.”
+
+*(optional)*
+
+> “Older backups thin out over time, on the schedule from the issue: everything from the last half hour, then one per five minutes up to two hours, and so on down to one per month, with a cap of 500. Files that haven’t changed are hard links, so they take no extra space.”
+
+**6:00** Select the backup containing Professor ([screenshot](simon/2547/dialog.png)). Compare its preview with the current source, click **Restore this version**, then point to [Undo restore](simon/2547/restored.png).
+
+> “I can check that Professor is in this version before I restore it. The restore is recorded as a new version, and the server backs up what I had just before. That backup is what Undo restore brings back, so even restoring the wrong version can’t lose work.”
+
+**6:20** If time allows, show the [prompt in an older tab](simon/2547/conflict.png).
+
+> “Each tab remembers the version it loaded. When I come back to a tab, it asks the server for the current version, and if another tab saved since, it offers to load it. If an old tab saves anyway, the server backs up the newer work first.”
+
+<details>
+<summary>Technical details for #2547 (for Q&A)</summary>
+
+- **Size.** 28 files and about 3,400 added lines. The server side is `version_history.php` (the `VersionHistory` class) and `version_control.php`, a small JSON endpoint. The browser side is `umple_version_history.js`. Saves reach it through `compiler.php`, and tab renames and deletions through `tab_control.php`.
+- **Storage.** Each model directory gets a `versionHistory/` folder:
+  - `currentVersion00022-2026-10-04-09-48-03` is an empty marker file. Its name holds the latest version number and when it was saved (UTC).
+  - Each `backup00017-…/` folder holds the model’s `.ump` files, its `tab_index` and a `backupinfo.json` that records why the backup was made.
+  - The history is deleted along with the model, which the privacy page now says.
+- **What counts as a change.** The editor saves 1.5 seconds after typing stops (`Action.waiting_time = 1500`). A save gets a new version only if the model text is different. Whitespace at the end is ignored, and the diagram layout saved right after an edit counts as part of that edit. So “five changes” means five saved edits, not five characters or keystrokes. Renaming or deleting a tab is also a change.
+- **When a backup is made.**
+  - *Automatic:* at least 5 versions (`MIN_CHANGES_BETWEEN_BACKUPS`) **and** at least 120 seconds (`MIN_SECONDS_BETWEEN_BACKUPS`) since the latest backup. Both conditions must hold. The PR description says “whichever comes first”, but the code and the user manual require both.
+  - *Initial:* just before the model’s first change, so the model as first loaded can always be restored.
+  - *Before a restore:* this backup is what **Undo restore** brings back.
+  - *Conflict:* before a tab that was showing an older version overwrites a newer one, or when the user chooses **Keep this tab’s version**.
+  - No backup is made if the model is empty or identical to the latest backup.
+- **Thinning.** These rules come from the issue. Every backup less than 30 minutes old is kept. After that, only the newest backup is kept in each 5-minute period up to 2 hours old, each 10 minutes up to 12 hours, each half hour up to 2 days, each UTC day up to 30 days, and each month after that. The newest backup is always kept, and there are never more than 500 (`MAX_BACKUPS`).
+- **Space and safety.**
+  - Files that are identical to those in the previous backup are hard links, so unchanged tabs take no extra space.
+  - Each backup is written to a `.incomplete-` folder and renamed when complete, so a crash never leaves half a backup.
+  - Every change holds the model’s `.lockfile` (`flock`), the same lock that `compiler.php` and `tab_control.php` use, so two tabs can’t write at once.
+- **Detecting another tab.**
+  - The page records the version it loaded, and every save sends it as `baseVersion`.
+  - Responses carry `X-Umple-Version` and `X-Umple-Version-Changed`, plus `X-Umple-Version-Replaced` if the save overwrote newer work.
+  - When a tab regains focus or becomes visible, it asks `version_control.php?status=1` for the current version, and it shows the prompt if that version is newer.
+- **Restoring.**
+  - A model with one tab is restored through the editor, so **Undo** in the Tools menu works and collaborators see the change.
+  - A model with several tabs is restored on the server, and the page then reloads. The “Restored version” message survives the reload in `sessionStorage`.
+  - Read-only pages don’t offer the feature. Collaboration sessions skip the newer-version prompt, because collaborators already share the same text.
+- **Tests and docs.** 32 PHP unit tests cover the `VersionHistory` class, using a replaceable clock so the tests can control time. 13 HTTP tests cover `version_control.php`, and 13 browser tests cover the menu, preview, restore, undo and the prompts between two tabs. The user manual and privacy page were updated.
+- **Next step.** Porting it to the new UmpleOnline is UmpleOnline #145.
+
+</details>
 
 ### 6:35–7:35 · Delete Card and keep CardSet (#2608)
 
@@ -256,6 +303,20 @@ Return to the deck and advance to slide 4.
 > “Both lines are still there. Before the fix, the editor removed part of that inheritance statement and left just these two letters, ‘et’. Umple treated them as a new attribute. My regression test repeats this deletion through the same menu.”
 
 Offline fallback: compare the [original](simon/2608/before.png) and [corrected](simon/2608/after.png) diagrams.
+
+<details>
+<summary>Technical details for #2608 (for Q&A)</summary>
+
+- The bug was in `Action.deleteClass`, then in `umple_action.js` and now in `scripts/graphviz/umple_action_gv_class_menu.js` after #2610. It edits the model text with regular expressions.
+- `isA\s+Card` also matched the start of `isA CardSet;`. The code then deleted one extra character after the match, meant to be the `;`. Together, that removed `isA CardS` and left `et;`. The pattern is now `isA\s+Card\s*;`, and the extra character is no longer removed.
+- The two association patterns now require a word boundary (`\b`) before the class name, so deleting Card no longer removes associations to `PlayingCard` or with the role name `topCard`.
+- The regression page `testsuite/javascript/delete_class_menu.html` clicks the real right-click menu in four cases:
+  - sibling `isA CardSet;` statements are kept
+  - `isA Card;` is removed when Card has no parent
+  - subclasses are linked to the deleted class’s parent
+  - associations to longer names are kept
+
+</details>
 
 ### 7:35–7:45 · Hand off to Aryan
 
@@ -343,7 +404,7 @@ Leave the Questions? slide up.
 ## Before the presentation: checklist
 - [ ] Replace or adjust the **[Placeholder]** demo steps.
 - [ ] Use one shared computer. Open the deck and every demo URL in its own tab, in presentation order.
-- [ ] Prepare a saved model with version history for #2547 ahead of time.
+- [ ] Open the #2547 demo model in its own tab and don’t reload it. Optionally make five edits, wait two minutes and make one more, so the list shows an automatic backup as well as Version 0.
 - [ ] Keep the repo screenshots ready as fallbacks.
 - [ ] Pre-filter the work log to the three of us.
 - [ ] Open `presentation.html` from the repo folder; the font and logo are embedded, so it works offline.
