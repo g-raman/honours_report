@@ -53,7 +53,7 @@ If a demo runs long, take the time from the work log, then shorten next steps to
 
 - [Issue #2026](https://github.com/umple/umple/issues/2026) · [PR #2581](https://github.com/umple/umple/pull/2581) · Ticket looked like two separate links. I added a junction and a dashed line to show that the ticket describes the relationship between a holder and a performance.
 - [Issue #2588](https://github.com/umple/umple/issues/2588) · [PR #2596](https://github.com/umple/umple/pull/2596) · The editor couldn’t tell which class a junction represented. I made it select Enrollment and hide the junction when all participants are filtered out.
-- [Issue #2212](https://github.com/umple/umple/issues/2212) · [PR #2601](https://github.com/umple/umple/pull/2601) · A unicycle inherits a collection of wheels, but the generator called missing singular methods. I fixed the Java so replacing a wheel also detaches the old one.
+- [Issue #2212](https://github.com/umple/umple/issues/2212) · [PR #2601](https://github.com/umple/umple/pull/2601) · Umple generated Java that wouldn’t compile for a unicycle. I fixed how it handles the one-wheel limit and tested a wheel swap.
 
 **Other contributions for Q&A**
 
@@ -112,13 +112,13 @@ If the site stalls, compare the [original drawing](raman/2581/before.png) with t
 
 **2:09 · Switch to Enrollment.**
 
-> “Can I use that dot to connect another class to Enrollment?”
+> “That’s how Umple draws the relationship. My next fix was about editing it directly in the diagram.”
 
 ### 2:15–3:35 · #2596 · Editing and filtering Enrollment
 
 **2:15 · Show the unfiltered model.** Point to the isolated Extra box, then Student, Course and Enrollment.
 
-> “In this model, Enrollment records one student taking one course. Imagine Extra is a lab kit issued for that course. I wanted to connect the kit to the enrollment, but clicking the dot didn’t tell the editor which class to use.”
+> “Here, Enrollment connects a student to a course. Say we issue a lab kit to that student for this course. That’s the box labeled Extra. I want to link it to Enrollment, but the editor used to lose track of which class the dot represented.”
 
 **2:38 · Add the association.**
 
@@ -169,17 +169,17 @@ If you miss the dot, switch to the preloaded filtered tab. If the site stalls, u
 
 ### 3:35–4:35 · #2601 · Replacing a wheel in generated Java
 
-**3:35 · Before.** Point to `getWheel()`, then `required: int` and `found: no arguments`. This is the actual output from compiling the demo with the older local Umple build. Skip the other three errors.
+**3:35 · Before.** Show the first error and the total at the bottom. Skip the details.
 
-> “Umple accepted my model and generated Java. But when I compiled that Java, I got four errors. Here, the generator called getWheel without an index. The method it inherited needs one.”
+> “I tried to swap a wheel on a unicycle. Umple accepted the model, but the Java it produced wouldn’t compile. You can see the four errors here.”
 
 **3:50 · Switch to the live Unicycle tab.** Point to `0..* Wheel` on Vehicle and `0..1 Wheel` on Unicycle.
 
-> “A vehicle can have many wheels. A unicycle can have at most one, but it still inherits the collection. I fixed the generator to use getWheels, plural, to access that collection.”
+> “A unicycle can only have one wheel, but it still stores its wheels in a list like any other vehicle. The generator treated that list as a single wheel. I fixed it to work with the list.”
 
-**4:05 · After.** Point to the two `setVehicle_Unicycle` calls. Select **Java Code** and click **Execute It**.
+**4:05 · After.** Select **Java Code** and click **Execute It**.
 
-> “Here’s the same model with the fix. I’ll attach a wheel, then replace it with a spare.”
+> “I’ll run the same model again. It puts on the first wheel, then swaps in the spare.”
 
 **4:13 · Point to each line under Execution Output.**
 
@@ -189,9 +189,9 @@ Old wheel detached: true
 Spare attached: true
 ```
 
-> “Here I’ve fitted one wheel and then replaced it with a spare. A count of one would also pass if the swap did nothing. So I checked the wheels themselves. The old wheel no longer points to the unicycle, and the spare does.”
+> “There’s still one wheel. How do we know it’s the spare? The last two lines confirm the old wheel came off and the spare went on.”
 
-If execution stalls, show the [generated setter comparison](raman/2601/setter.png). Point to `existing.setVehicle(null)` detaching the old wheel and `setVehicle(aNewVehicle)` assigning its replacement.
+If execution stalls, show the [code comparison](raman/2601/setter.png). Explain that the fix detaches the old wheel when the spare goes on.
 
 <details>
 <summary>Technical detail and questions about #2601</summary>
