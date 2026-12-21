@@ -118,15 +118,15 @@ body.idle { cursor:none }
    <div class="row"><span class="n">03</span><span>Replacing a wheel on a unicycle</span><span class="pr">#2601</span></div>
 </div>
 <aside>
-  <p><b>0:55 · <a href="https://github.com/umple/umple/issues/2026">Issue #2026</a> · <a href="https://github.com/umple/umple/pull/2581">PR #2581</a></b><br>Ticket looked like two separate links. I added a junction and a dashed line to show that the ticket describes the relationship between a holder and a performance.
+  <p><b>0:55 · <a href="https://github.com/umple/umple/issues/2026">Issue #2026</a> · <a href="https://github.com/umple/umple/pull/2581">PR #2581</a></b><br>“My first issue was how Umple drew association classes. I changed the diagram to show when a relationship has data of its own.”
   <br><em>Ask where seat 12 belongs. Compare the old diagram with the live one.</em></p>
-  <p><b>2:15 · <a href="https://github.com/umple/umple/issues/2588">Issue #2588</a> · <a href="https://github.com/umple/umple/pull/2596">PR #2596</a></b><br>The editor couldn’t tell which class a junction represented. I made it select Enrollment and hide the junction when all participants are filtered out.
+  <p><b>2:15 · <a href="https://github.com/umple/umple/issues/2588">Issue #2588</a> · <a href="https://github.com/umple/umple/pull/2596">PR #2596</a></b><br>“Once I added that dot, I had to make it work in the editor. I fixed what happens when you click it or filter out the classes it connects.”
   <br><em>Right-click Extra, choose Add Association, click the dot, then paste filter { include Enrollment, Extra; }.</em></p>
-  <p><b>3:35 · <a href="https://github.com/umple/umple/issues/2212">Issue #2212</a> · <a href="https://github.com/umple/umple/pull/2601">PR #2601</a></b><br>A unicycle inherits a collection of wheels, but the generator called missing singular methods. I fixed the Java so replacing a wheel also detaches the old one.
+  <p><b>3:35 · <a href="https://github.com/umple/umple/issues/2212">Issue #2212</a> · <a href="https://github.com/umple/umple/pull/2601">PR #2601</a></b><br>“My last fix was in the Java generator. Limiting a vehicle to one wheel produced Java that wouldn’t compile.”
   <br><em>Choose Java Code and click Execute It. Check one wheel, old wheel detached, spare attached. Hand off to Simon at 4:35.</em></p>
 <details><summary>Other contributions for Q&amp;A</summary>
-  <p><b><a href="https://github.com/umple/umple/issues/2257">Issue #2257</a> · <a href="https://github.com/umple/umpleonline/pull/155">PR #155</a></b><br>Clicking an association could select a whole class. My V2 change searches both classes and selects the declaration through its semicolon, skipping comments and strings.</p>
-  <p><b><a href="https://github.com/umple/umpleonline/issues/5">Issue #5</a> · <a href="https://github.com/umple/umpleonline/pull/144">PR #144</a></b><br>Older projects could span several files. I made V2 open the saved tabs and layout together and give shared links priority over a previous browser session.</p>
+  <p><b><a href="https://github.com/umple/umple/issues/2257">Issue #2257</a> · <a href="https://github.com/umple/umpleonline/pull/155">PR #155</a></b><br>“In UmpleOnline V2, clicking a relationship could select an entire class. I changed the editor to highlight just the statement that defines the relationship.”</p>
+  <p><b><a href="https://github.com/umple/umpleonline/issues/5">Issue #5</a> · <a href="https://github.com/umple/umpleonline/pull/144">PR #144</a></b><br>“I worked on reopening older projects in UmpleOnline V2. My importer brings back the tabs and diagram layout together, and shared links open the requested model.”</p>
 </details>
 </aside>
 </section>

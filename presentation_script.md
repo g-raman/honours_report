@@ -57,8 +57,8 @@ If a demo runs long, take the time from the work log, then shorten next steps to
 
 **Other contributions for Q&A**
 
-- [Issue #2257](https://github.com/umple/umple/issues/2257) · [PR #155](https://github.com/umple/umpleonline/pull/155) · Clicking an association could select a whole class. My V2 change searches both classes and selects the declaration through its semicolon, skipping comments and strings.
-- [Issue #5](https://github.com/umple/umpleonline/issues/5) · [PR #144](https://github.com/umple/umpleonline/pull/144) · Older projects could span several files. I made V2 open the saved tabs and layout together and give shared links priority over a previous browser session.
+- [Issue #2257](https://github.com/umple/umple/issues/2257) · [PR #155](https://github.com/umple/umpleonline/pull/155) · “In UmpleOnline V2, clicking a relationship could select an entire class. I changed the editor to highlight just the statement that defines the relationship.”
+- [Issue #5](https://github.com/umple/umpleonline/issues/5) · [PR #144](https://github.com/umple/umpleonline/pull/144) · “I worked on reopening older projects in UmpleOnline V2. My importer brings back the tabs and diagram layout together, and shared links open the requested model.”
 
 </details>
 
@@ -80,9 +80,13 @@ Open the following tabs in order. Zoom in until the labels are easy to read and 
 
 ### 0:55–2:15 · Show the relationship (#2581)
 
-**0:55** Open the original diagram. Point to `seatNumber` in Ticket.
+**0:55 · Intro**
 
-> “Say I have seat 12 for tonight’s show. Tomorrow I might sit somewhere else, and someone else might have seat 12. So where does that seat number belong? It belongs on my ticket for that particular performance.”
+> “My first issue was how Umple drew association classes. I changed the diagram to show when a relationship has data of its own.”
+
+**1:05** Open the original diagram and point to `seatNumber` in Ticket.
+
+> “I’ve got seat 12 tonight. Someone else could have that seat tomorrow. So the seat number belongs on the ticket for this particular performance.”
 
 **1:20** Trace the two solid lines in the original. Switch to the live Ticket tab. Point to `associationClass Ticket` in the editor, then follow the dashed line from Ticket to the dot.
 
@@ -96,9 +100,13 @@ If the model fails to load, use the [updated diagram](raman/2581/after.png).
 
 ### 2:15–3:35 · Edit and filter the relationship (#2596)
 
-**2:15** Open Enrollment. Point to Student, Course, and the junction. Identify Extra as the disconnected class.
+**2:15 · Intro**
 
-> “Here the relationship is a student’s enrollment in a course. Imagine Extra is a lab kit. I want to assign it to this particular enrollment. If I attach it to the student, I lose which course it’s for.”
+> “Once I added that dot, I had to make it work in the editor. I fixed what happens when you click it or filter out the classes it connects.”
+
+**2:27** Open Enrollment. Point to Student, Course, the dot and the disconnected Extra class.
+
+> “Imagine Extra is a lab kit. If I give it to the student, how do I know which course it’s for? I need to link it to their enrollment.”
 
 **2:40** Right-click the **Extra** class name, choose **Add Association**, then click the **small dot** between Student and Course. Pause while the diagram redraws. Point to `* -> 1 Enrollment;` inside Extra.
 
@@ -112,13 +120,17 @@ Offline fallback: [filtered diagram](raman/2596/filtered.png).
 
 ### 3:35–4:35 · Replace a wheel on a unicycle (#2601)
 
-**3:35** Open the Unicycle tab. Point to `0..* Wheel` on Vehicle and `0..1 Wheel` on Unicycle.
+**3:35 · Intro** Open the Unicycle tab.
 
-> “A vehicle can have any number of wheels. A unicycle inherits that same collection, but it can have at most one wheel. What happens if I give it a spare?”
+> “My last fix was in the Java generator. Limiting a vehicle to one wheel produced Java that wouldn’t compile.”
+
+**3:44** Point to `0..* Wheel` on Vehicle and `0..1 Wheel` on Unicycle.
+
+> “A unicycle can have at most one wheel. What happens if I give it a spare?”
 
 **3:50** Point to the two `setVehicle_Unicycle` calls. Click **Execute It** with **Java Code** selected.
 
-> “I attach the first wheel, then the spare. The generator used to call a method that didn’t exist, so this example wouldn’t compile. I fixed the method names and changed how the generated code replaces a wheel.”
+> “I attach the first wheel, then the spare. The unicycle still stores wheels in a collection it inherits from Vehicle. I fixed the generator to use that collection’s methods and detach the old wheel.”
 
 **4:10** Read the three lines under **Execution Output**.
 
