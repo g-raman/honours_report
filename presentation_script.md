@@ -15,7 +15,7 @@
 | 1 | Title and welcome | Slide 1: Improving Umple | 0:00–0:15 | 0:15 | 0:15 |
 | 2 | Umple intro | Slide 2: What is Umple | 0:15–0:45 | 0:30 | 0:45 |
 | 3 | Live demos: Raman (#2581, #2596, #2601) | Slide 3: Raman, Live demo | 0:45–4:45 | 4:00 | 4:45 |
-| 4 | Live demos: Simon (#2547, #2608) | Slide 4: Simon, Live demo | 4:45–7:45 | 3:00 | 7:45 |
+| 4 | Live demos: Simon (#2547, #2608, #2610) | Slide 4: Simon, Live demo | 4:45–7:45 | 3:00 | 7:45 |
 | 5 | Screenshots: Aryan (#2583, #2560) | Slides 5–7: Aryan, Demo | 7:45–10:35 | 2:50 | 10:35 |
 | 6 | Our pull requests (work log, live) | Slide 8: Our pull requests | 10:35–11:00 | 0:25 | 11:00 |
 | 7 | Next steps | Slide 9: What we would do next | 11:00–11:30 | 0:30 | 11:30 |
@@ -267,36 +267,36 @@ Advance to slide 4.
 
 - [Issue #1923](https://github.com/umple/umple/issues/1923) · [PR #2547](https://github.com/umple/umple/pull/2547) · Saving a mistake could overwrite the only server copy. I added version history so users can preview an earlier model, restore it and undo the restore.
 - [Issue #2605](https://github.com/umple/umple/issues/2605) · [PR #2608](https://github.com/umple/umple/pull/2608) · Deleting Card also broke classes that inherited from CardSet. I changed deletion to match complete names so those subclasses keep their parent.
+- [Issue #2356](https://github.com/umple/umple/issues/2356) · [PR #2610](https://github.com/umple/umple/pull/2610) · One 7,817-line file handled most editor actions. I split it into 22 feature files, preserved line history and added a test for script load order.
 
 **Other contributions for Q&A**
 
 - [Issue #2549](https://github.com/umple/umple/issues/2549) · [PR #2551](https://github.com/umple/umple/pull/2551) · A bare filename could send several users’ builds to one folder. I made the compiler reject that input and give clients a fresh directory when they omit the filename.
 - [Issue #2218](https://github.com/umple/umple/issues/2218) · [PR #2530](https://github.com/umple/umple/pull/2530) · Five manual links led to missing pages. I updated six compiler messages to point to a working placeholder while the documentation was being written.
-- [Issue #2356](https://github.com/umple/umple/issues/2356) · [PR #2610](https://github.com/umple/umple/pull/2610) · One 7,817-line file handled most editor actions. I split it into 22 feature files, preserved line history and added a test for script load order.
 
 </details>
 
 **Slide 4:** Live demo, Simon.
 
-**Before presenting:** Open the [#2547 demo model](https://try.umple.org/umpleonline/umple.php?diagramtype=GvClass&text=class%20Student%20%7B%0A%20%20name%3B%0A%20%20Integer%20studentNumber%3B%0A%20%20%2A%20--%20%2A%20Course%3B%0A%7D%0A%0Aclass%20Course%20%7B%0A%20%20title%3B%0A%20%20Integer%20credits%3B%0A%7D%0A%0Aclass%20Professor%20%7B%0A%20%20name%3B%0A%20%20office%3B%0A%20%201%20--%20%2A%20Course%3B%0A%7D%0A) in its own tab and don’t reload it, because reloading a `text=` link starts a new model. The server backs up the model as it was first loaded, with Professor, and that backup appears as Version 0. For a fuller list, make five small edits at least two minutes before presenting, then one more, so an automatic backup also appears. Open the [old deletion result](simon/2608/before.png) and a fresh [OhHellWhist example](https://try.umple.org/umpleonline/umple.php?example=OhHellWhist&diagramtype=GvClass) in separate tabs.
+**Before presenting:** Open the [#2547 demo model](https://try.umple.org/umpleonline/umple.php?diagramtype=GvClass&text=class%20Student%20%7B%0A%20%20name%3B%0A%20%20Integer%20studentNumber%3B%0A%20%20%2A%20--%20%2A%20Course%3B%0A%7D%0A%0Aclass%20Course%20%7B%0A%20%20title%3B%0A%20%20Integer%20credits%3B%0A%7D%0A%0Aclass%20Professor%20%7B%0A%20%20name%3B%0A%20%20office%3B%0A%20%201%20--%20%2A%20Course%3B%0A%7D%0A) in its own tab and don’t reload it, because reloading a `text=` link starts a new model. The server backs up the model as it was first loaded, with Professor, and that backup appears as Version 0. For a fuller list, make five small edits at least two minutes before presenting, then one more, so an automatic backup also appears. Open the [old deletion result](simon/2608/before.png), a fresh [OhHellWhist example](https://try.umple.org/umpleonline/umple.php?example=OhHellWhist&diagramtype=GvClass) and the [split folders screenshot](simon/2610/after.png) in separate tabs.
 
-### 4:45–6:55 · Restore an earlier version (#2547)
+### 4:45–6:45 · Restore an earlier version (#2547)
 
-> **Pacing.** About 300 words, so talk while you click. If you’re behind, drop the sentence about thinning (about 15 seconds). The technical notes below cover it for questions.
+> **Pacing.** About 300 words in two minutes, so talk while you click. If you’re behind, drop the sentence about thinning (about 15 seconds). The technical notes below cover it for questions.
 
 **4:45 · Intro**
 
 > “One of the PRs I worked on this semester is model versioning in UmpleOnline. Before, the server kept just one copy of each model, so one bad save, or another browser tab saving over your work, could make you lose it. Now the server keeps a history of each model, which you can preview, restore and undo.”
 
-**5:10** Switch to the demo model. Delete the Professor class and pause briefly while it saves.
+**5:05** Switch to the demo model. Delete the Professor class and pause briefly while it saves.
 
 > “For example, if I delete this Professor class and wait about a second and a half after I stop typing, the editor automatically saves it as a new version. Each save that changes the model gets its own version number on the server.”
 
-**5:30** Open **Save & Load → Restore Earlier Version**. Point to the version numbers and times in the list.
+**5:25** Open **Save & Load → Restore Earlier Version**. Point to the version numbers and times in the list.
 
 > “Not every version becomes a backup, or the server’s storage would fill up. A backup is a full copy of the model, and the server makes one only after at least five changes and at least two minutes since the last backup. Both must hold, and a change is a saved edit, not a keystroke. These settings are configurable on the server side. It also backs up before the first change, before any restore, and before an out-of-date tab overwrites newer work. Older backups are thinned out over time: everything from the last half hour, then one per five minutes up to two hours, and so on down to one per month, with a cap of 500.”
 
-**6:20** Select the backup containing Professor ([screenshot](simon/2547/dialog.png)).
+**6:10** Select the backup containing Professor ([screenshot](simon/2547/dialog.png)).
 
 > “I can check the preview to make sure Professor is in this version before I restore it.”
 
@@ -308,7 +308,7 @@ Click **Undo restore** in the top bar ([screenshot](simon/2547/restored.png)).
 
 > “As you can see, restoring the wrong version won’t lose any work.”
 
-**6:40** Optionally show the [prompt in an older tab](simon/2547/conflict.png).
+**6:30** Optionally show the [prompt in an older tab](simon/2547/conflict.png).
 
 > “Also, each tab remembers the version it loaded. When I come back to a tab, it asks the server for the current version, and if there’s a newer one, it offers to load it.”
 
@@ -345,19 +345,15 @@ Click **Undo restore** in the top bar ([screenshot](simon/2547/restored.png)).
 
 </details>
 
-### 6:55–7:35 · Delete Card and keep CardSet (#2608)
+### 6:45–7:10 · Delete Card and keep CardSet (#2608)
 
-**6:55 · Intro** Show the [old result](simon/2608/before.png) and point to `et;` in the source.
+**6:45 · Intro** Show the [old result](simon/2608/before.png) and point to `et;` in the source.
 
 > “My second fix is about deleting a class. Before, deleting Card also broke the two classes that inherit from CardSet, leaving just the letters ‘et’.”
 
-**7:05** Switch to OhHellWhist. Point to the lines from Trick and NotDealtCardSet to CardSet, then right-click **Card** and choose **Delete Class**.
+**6:55** Switch to OhHellWhist, right-click **Card** and choose **Delete Class**. Once the diagram redraws, point to both `isA CardSet;` statements.
 
-> “Watch these two lines while I delete Card.”
-
-**7:15** Once the diagram redraws, point to both `isA CardSet;` statements.
-
-> “Both are still there, because the editor now matches the whole class name. A regression test repeats this deletion through the same menu.”
+> “Now when I delete Card, both of those lines stay, because the editor matches the whole class name.”
 
 Offline fallback: compare the [original](simon/2608/before.png) and [corrected](simon/2608/after.png) diagrams.
 
@@ -375,11 +371,27 @@ Offline fallback: compare the [original](simon/2608/before.png) and [corrected](
 
 </details>
 
+### 7:10–7:35 · Split umple_action.js into feature files (#2610)
+
+**7:10** Switch to the [split folders screenshot](simon/2610/after.png) and point to the seven outlined folders.
+
+> “Another task I worked on was splitting UmpleOnline’s JavaScript. The main file, umple_action.js, was over 7,800 lines, so I split it into 22 feature files, in folders like core, editor, diagram and graphviz. That makes the code easier to manage and find your way around, and lets several people work on it at once without merge conflicts. Every line also kept its Git history.”
+
+<details>
+<summary>Technical details for #2610 (for Q&A)</summary>
+
+- `umple_action.js` (7,817 lines) became 22 files in seven folders: `core`, `loading`, `tasks`, `editor`, `diagram`, `graphviz` and `codegen`. The largest new file is 945 lines. `umple_action_diagram.js` and `umple_action_gvdiagram.js` moved into `diagram/` and `graphviz/` unchanged.
+- Each new file was made with `git mv` in its own branch and trimmed to one feature. The 22 branches were then joined in one octopus merge, so `git blame` still shows who wrote each line and when.
+- The scripts are listed in four places: `_load.js`, `allumple-minifyscript`, `build.umple.xml` and `build.gradle`. A new test, `script_lists_test.php`, checks that the lists stay in sync and that `core` loads first.
+- UmpleOnline behaves the same as before. The live site still loads a single minified file, `allumple-min.js`.
+
+</details>
+
 ### 7:35–7:45 · Hand off to Aryan
 
 Return to slide 5.
 
-> “That’s what happens when I’m allowed to edit the model. Aryan will show you what that menu looks like in read-only mode.”
+> “Earlier you saw the class menu delete Card. Aryan will show you what that menu looks like in read-only mode.”
 
 ---
 

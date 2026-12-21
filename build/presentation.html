@@ -198,17 +198,18 @@ body.idle { cursor:none }
 <div class="list">
    <div class="row"><span class="n">01</span><span>Restoring earlier versions of a model in UmpleOnline</span><span class="pr">#2547</span></div>
    <div class="row"><span class="n">02</span><span>Deleting Card without breaking CardSet</span><span class="pr">#2608</span></div>
+   <div class="row"><span class="n">03</span><span>Splitting umple_action.js by feature</span><span class="pr">#2610</span></div>
 </div>
 <aside>
   <p><b>4:45 · <a href="https://github.com/umple/umple/issues/1923">Issue #1923</a> · <a href="https://github.com/umple/umple/pull/2547">PR #2547</a></b><br>Saving a mistake could overwrite the only server copy. I added version history so users can preview an earlier model, restore it and undo the restore.
-  <br><em>Open the demo model with Professor. Delete Professor and pause while it saves (about 1.5 seconds). Open Save &amp; Load, choose Restore Earlier Version and explain the backup rule: at least 5 changes and at least 2 minutes. Preview the backup containing Professor, restore it, then click Undo restore. Finish on how each tab detects a newer version. Move on to #2608 by 6:55.</em></p>
-  <p><b>6:55 · <a href="https://github.com/umple/umple/issues/2605">Issue #2605</a> · <a href="https://github.com/umple/umple/pull/2608">PR #2608</a></b><br>“My second fix is about deleting a class. Before, deleting Card also broke the two classes that inherit from CardSet, leaving just the letters ‘et’.”
-  <br><em>Show the stray et attribute in the old screenshot. In a fresh OhHellWhist tab, right-click Card and choose Delete Class. Show that Trick and NotDealtCardSet still inherit from CardSet. Hand off to Aryan at 7:35.</em></p>
+  <br><em>Open the demo model with Professor. Delete Professor and pause while it saves (about 1.5 seconds). Open Save &amp; Load, choose Restore Earlier Version and explain the backup rule: at least 5 changes and at least 2 minutes. Preview the backup containing Professor, restore it, then click Undo restore. Finish on how each tab detects a newer version. Move on to #2608 by 6:45.</em></p>
+  <p><b>6:45 · <a href="https://github.com/umple/umple/issues/2605">Issue #2605</a> · <a href="https://github.com/umple/umple/pull/2608">PR #2608</a></b><br>“My second fix is about deleting a class. Before, deleting Card also broke the two classes that inherit from CardSet, leaving just the letters ‘et’.”
+  <br><em>Show the stray et attribute in the old screenshot. In a fresh OhHellWhist tab, right-click Card and choose Delete Class. Show that Trick and NotDealtCardSet still inherit from CardSet. Move on to #2610 by 7:10.</em></p>
+  <p><b>7:10 · <a href="https://github.com/umple/umple/issues/2356">Issue #2356</a> · <a href="https://github.com/umple/umple/pull/2610">PR #2610</a></b><br>“Another task I worked on was splitting UmpleOnline’s JavaScript. The main file, umple_action.js, was over 7,800 lines, so I split it into 22 feature files, in folders like core, editor, diagram and graphviz.”
+  <br><em>Show the screenshot of the seven new folders on GitHub. Say it makes the code easier to manage and navigate, lets several people work on it without merge conflicts, and keeps each line’s Git history. Hand off to Aryan at 7:35.</em></p>
 <details><summary>Other contributions for Q&amp;A</summary>
   <p><b><a href="https://github.com/umple/umple/issues/2549">Issue #2549</a> · <a href="https://github.com/umple/umple/pull/2551">PR #2551</a></b><br>A bare filename could send several users’ builds to one folder. I made the compiler reject that input and give clients a fresh directory when they omit the filename.</p>
-  <p><b><a href="https://github.com/umple/umple/issues/2218">Issue #2218</a> · <a href="https://github.com/umple/umple/pull/2530">PR #2530</a></b><br>Five manual links led to missing pages. I updated six compiler messages to point to a working placeholder while the documentation was being written.</p>
-  <p><b><a href="https://github.com/umple/umple/issues/2356">Issue #2356</a> · <a href="https://github.com/umple/umple/pull/2610">PR #2610</a></b><br>One 7,817-line file handled most editor actions. I split it into 22 feature files, preserved line history and added a test for script load order.</p>
-</details>
+  <p><b><a href="https://github.com/umple/umple/issues/2218">Issue #2218</a> · <a href="https://github.com/umple/umple/pull/2530">PR #2530</a></b><br>Five manual links led to missing pages. I updated six compiler messages to point to a working placeholder while the documentation was being written.</p></details>
 </aside>
 </section>
 <section data-time="20" data-topic="Live demo">
